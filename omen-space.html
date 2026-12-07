@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>OMEN Space contributions · Ettore Senatore</title>
+  <meta name="description" content="What Ettore Senatore built and fixed upstream in OMEN Space: 20 merged pull requests, hardware bug reports and measured results.">
+  <meta name="theme-color" content="#0e1116">
+  <meta property="og:title" content="OMEN Space contributions · Ettore Senatore">
+  <meta property="og:description" content="Network tools, GameMode automation, keyboard lighting and fan fixes merged into an open-source Linux project.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/images/photo.jpg">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/theme.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="./" aria-label="Ettore Senatore, home">ES<span>.</span></a>
+      <nav aria-label="Primary">
+        <ul id="menu">
+          <li><a href="./#about">About</a></li>
+          <li><a href="./#projects">Projects</a></li>
+          <li><a href="./#experience">Experience</a></li>
+          <li><a href="./#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <button id="theme" class="icon-btn" type="button" aria-label="Toggle light and dark theme">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="wrap section page-head">
+      <p class="eyebrow">Open-source contributions</p>
+      <h1>OMEN Space: what I did</h1>
+      <p class="lead"><a href="https://github.com/yunusemreyl/omen-space" rel="noopener">OMEN Space</a> is an open-source command centre for fans, temperatures, battery, lighting and network on HP OMEN and VICTUS laptops under Linux. The project and its core are the work of its maintainer and contributors. This page covers my part: 20 merged pull requests and the bug reports that came before them, tested on my own OMEN 15-ek0xxx (board 878A).</p>
+      <div class="cta">
+        <a class="btn primary" href="https://github.com/yunusemreyl/omen-space/pulls?q=is%3Apr+author%3AEttoreCSenatore+is%3Amerged" rel="noopener">Merged pull requests</a>
+        <a class="btn" href="./#projects">Back to projects</a>
+      </div>
+      <ul class="chips toc">
+        <li><a href="#reports">Bug reports</a></li><li><a href="#network">Network tools</a></li><li><a href="#features">New features</a></li><li><a href="#lighting">Keyboard lighting</a></li><li><a href="#fans">Fans and power</a></li><li><a href="#reliability">Reliability</a></li>
+      </ul>
+    </section>
+
+    <section class="wrap section" id="reports">
+      <h2 class="section-title">Where it started: bug reports</h2>
+      <p class="intro">My laptop had problems the project had not seen, so I reported them with hardware details and evidence.</p>
+      <ul class="reports">
+        <li><a href="https://github.com/yunusemreyl/omen-space/issues/80" rel="noopener">#80</a> <span>May 2026</span> Maximum fan mode stopped working after an update</li>
+        <li><a href="https://github.com/yunusemreyl/omen-space/issues/195" rel="noopener">#195</a> <span>Sep 2026</span> Firmware errors leading to lock-ups and emergency-mode boots, plus undervolt and lighting regressions</li>
+        <li><a href="https://github.com/yunusemreyl/omen-space/issues/232" rel="noopener">#232</a> <span>Sep 2026</span> Boot hanging after an upgrade, and the fan mode not persisting</li>
+        <li><a href="https://github.com/yunusemreyl/omen-space/issues/238" rel="noopener">#238</a> <span>Sep 2026</span> A version-by-version source comparison with proposed fixes, separating what I had verified on hardware from what I inferred</li>
+      </ul>
+    </section>
+
+    <section class="wrap section" id="network">
+      <h2 class="section-title">Network tools</h2>
+      <p class="intro">A Linux take on the Network Booster in HP's OMEN Gaming Hub, planned up front and delivered in stages. Every switch is opt-in.</p>
+      <div class="entries">
+        <article class="entry">
+          <h3>Network monitor <a class="ref" href="https://github.com/yunusemreyl/omen-space/pull/459" rel="noopener">PR #459</a></h3>
+          <p><strong>Problem.</strong> OMEN Space had nothing for networking, the one area of HP's OMEN Gaming Hub it did not cover.</p>
+          <p><strong>What I did.</strong> A read-only Network panel and CLI command: physical adapters refreshed every 3 seconds, latency and history graphs, with no new dependencies. I first wrote the five-step plan in <a href="https://github.com/yunusemreyl/omen-space/issues/458" rel="noopener">issue #458</a>.</p>
+        </article>
+        <article class="entry">
+          <h3>Reduce lag under load <a class="ref" href="https://github.com/yunusemreyl/omen-space/pull/460" rel="noopener">PR #460</a></h3>
+          <p><strong>Problem.</strong> A big download fills the router's and modem's queues and latency for everything else jumps (bufferbloat).</p>
+          <p><strong>What I did.</strong> An opt-in switch that applies the CAKE queue discipline to upload, and to download through an intermediate (IFB) device. Measured on my laptop on a 1 Gbit/s line during a saturating download: 95th-percentile latency went from 13–15 ms to 2–4 ms, at the cost of about 30% of throughput with my settings, which the user can tune.</p>
+        </article>
+        <article class="entry">
+          <h3>Prioritise games <a class="ref" href="https://github.com/yunusemreyl/omen-space/pull/461" rel="noopener">PR #461</a></h3>
+          <p><strong>Problem.</strong> Game packets waited behind downloads and updates.</p>
+          <p><strong>What I did.</strong> Games are recognised by their Linux control group, with no process scanning: Steam games automatically, others through a new <code>omen-cli game-run</code> wrapper. Their traffic is marked with nftables and sent first. Testing with a real game showed my first Steam approach did not work, which led to the automatic detection.</p>
+        </article>
+        <article class="entry">
+          <h3>Per-app usage and limits <a class="ref" href="https://github.com/yunusemreyl/omen-space/pull/462" rel="noopener">PR #462</a></h3>
+          <p><strong>Problem.</strong> No way to see which application was using the connection, or to cap it.</p>
+          <p><strong>What I did.</strong> Live download and upload rate for every desktop app, busiest first, with optional per-direction caps that are remembered between runs. Apps are identified by their systemd units and counted with nftables.</p>
+        </article>
+        <article class="entry">
+          <h3>Dual Force <a class="ref" href="https://github.com/yunusemreyl/omen-space/pull/463" rel="noopener">PR #463</a></h3>
+          <p><strong>Problem.</strong> With both cable and Wi-Fi connected, games and downloads shared one link.</p>
+          <p><strong>What I did.</strong> Games go over Ethernet and everything else over Wi-Fi, using IPv4 policy routing in dedicated rules and tables. Local network, Docker and VPN routes keep working, and open connections are not broken when it is switched on.</p>
+        </article>
+        <article class="entry">
+          <h3>Games from any launcher <a class="ref" href="https://github.com/yunusemreyl/omen-space/pull/464" rel="noopener">PR #464</a></h3>
+          <p><strong>Problem.</strong> Heroic, Lutris and similar games ran inside the launcher's group, so the network rules could not single them out.</p>
+          <p><strong>What I did.</strong> A helper running as the desktop user asks Feral GameMode which processes are games, so priority and Dual Force apply to them without per-game setup.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap section" id="features">
+      <h2 class="section-title">New features</h2>
+      <p class="intro">Things the app could not do before.</p>
+      <div class="entries">
+        <article class="entry">
+          <h3>Automatic profile while gaming <a class="ref" href="https://github.com/yunusemreyl/omen-space/pull/413" rel="noopener">PR #413</a></h3>
+          <p><strong>Problem.</strong> Switching power profile and fans for a game meant adding each process name by hand.</p>
+          <p><strong>What I did.</strong> An opt-in Feral GameMode trigger (proposed in <a href="https://github.com/yunusemreyl/omen-space/issues/410" rel="noopener">issue #410</a>): applies a chosen power profile and fan mode while any game runs and restores the previous ones 3 seconds after the last one exits. Testing on real hardware I also found and fixed a conflict with power-profiles-daemon that snapped the profile back mid-game.</p>
+        </article>
+        <article class="entry">
+          <h3>Back up and restore all settings <a class="ref" href="https://github.com/yunusemreyl/omen-space/pull/421" rel="noopener">PR #421</a></h3>
+          <p><strong>Problem.</strong> Settings lived in about ten files with no safe way to keep or move them.</p>
+          <p><strong>What I did.</strong> Export and import to a single JSON file from the app, CLI and D-Bus (<a href="https://github.com/yunusemreyl/omen-space/issues/420" rel="noopener">issue #420</a>). Hardware-specific values such as undervolt are only restored on the same board and CPU.</p>
+        </article>
+        <article class="entry">
+          <h3>Battery time remaining <a class="ref" href="https://github.com/yunusemreyl/omen-space/pull/434" rel="noopener">PR #434</a></h3>
+          <p><strong>Problem.</strong> The app showed charge and power draw but not how long the battery would last.</p>
+          <p><strong>What I did.</strong> Time remaining and time to full (or to the charge limit) in the app and CLI. Raw power readings swung between 28 and 38 W on my laptop, so the estimate uses a moving average over about 30 seconds.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap section" id="lighting">
+      <h2 class="section-title">Keyboard lighting</h2>
+      <p class="intro">Desktop integration, standard Linux interfaces and crash fixes.</p>
+      <div class="entries">
+        <article class="entry">
+          <h3>Keyboard backlight in KDE and GNOME <a class="ref" href="https://github.com/yunusemreyl/omen-space/pull/406" rel="noopener">PR #406</a></h3>
+          <p><strong>Problem.</strong> The desktop integration existed but never activated, because nothing loaded the required kernel module.</p>
+          <p><strong>What I did.</strong> Loaded the module and fixed the sync in both directions, including a start value of 0 that could have switched the keyboard off.</p>
+        </article>
+        <article class="entry">
+          <h3>Standard Linux LED support <a class="ref" href="https://github.com/yunusemreyl/omen-space/pull/431" rel="noopener">PR #431</a></h3>
+          <p><strong>Problem.</strong> The daemon could not use keyboards exposed through the standard LED interface.</p>
+          <p><strong>What I did.</strong> A new backend for <code>/sys/class/leds</code> with 1, 4 or 8 zones, built so it could merge before the driver work and switch itself on when a driver appears.</p>
+        </article>
+        <article class="entry">
+          <h3>Follow-ups for the new driver <a class="ref" href="https://github.com/yunusemreyl/omen-space/pull/443" rel="noopener">PR #443</a></h3>
+          <p><strong>Problem.</strong> Testing the new driver on my keyboard, I found the desktop brightness slider gone, effects running three times slower, and two other gaps.</p>
+          <p><strong>What I did.</strong> Fixed the slider and effect timing, the lightbar on per-key boards and the diagnostics.</p>
+        </article>
+        <article class="entry">
+          <h3>The <code>rgb set-global</code> command <a class="ref" href="https://github.com/yunusemreyl/omen-space/pull/433" rel="noopener">PR #433</a></h3>
+          <p><strong>Problem.</strong> It always failed with its default direction, and leaving out one option switched the keyboard off.</p>
+          <p><strong>What I did.</strong> Fixed the command and the console, which reported success when nothing happened, and made the daemon reject out-of-range brightness.</p>
+        </article>
+        <article class="entry">
+          <h3>Crash while the lights were off <a class="ref" href="https://github.com/yunusemreyl/omen-space/pull/446" rel="noopener">PR #446</a></h3>
+          <p><strong>Problem.</strong> Changing effect or colour with the keyboard off closed the app, and the keyboard could stay off after a reboot.</p>
+          <p><strong>What I did.</strong> Fixed the Rust borrow error behind the crash, and stopped saving a desktop-initiated "off". The second bug came from my own earlier change (#406).</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap section" id="fans">
+      <h2 class="section-title">Fans and power</h2>
+      <p class="intro">Behaviour on real hardware.</p>
+      <div class="entries">
+        <article class="entry">
+          <h3>Fans on board 878A <a class="ref" href="https://github.com/yunusemreyl/omen-space/pull/368" rel="noopener">PR #368</a></h3>
+          <p><strong>Problem.</strong> Fan speed showed 0 RPM, fans could stay at maximum, and the saved temperature limit was lost on reboot.</p>
+          <p><strong>What I did.</strong> Read the speeds correctly, stopped requesting modes this firmware rejects, restored the saved limit and stopped writes to a lightbar the laptop does not have.</p>
+        </article>
+        <article class="entry">
+          <h3>Battery care on firmware that refuses "hold" <a class="ref" href="https://github.com/yunusemreyl/omen-space/pull/407" rel="noopener">PR #407</a></h3>
+          <p><strong>Problem.</strong> Every shutdown logged a hardware error and left the charging mode in an undefined state.</p>
+          <p><strong>What I did.</strong> Detect the rejection and fall back safely, without changing anything on boards where it works.</p>
+        </article>
+        <article class="entry">
+          <h3>Misleading "TGP: 0W" <a class="ref" href="https://github.com/yunusemreyl/omen-space/pull/408" rel="noopener">PR #408</a></h3>
+          <p><strong>Problem.</strong> The CLI showed 0 W for the graphics card on every machine, from a field nothing ever wrote.</p>
+          <p><strong>What I did.</strong> Replaced it with the live state of the two real GPU power switches.</p>
+        </article>
+        <article class="entry">
+          <h3>App Profiles applying the wrong thing <a class="ref" href="https://github.com/yunusemreyl/omen-space/pull/414" rel="noopener">PR #414</a></h3>
+          <p><strong>Problem.</strong> The saved fan mode was never applied, and "Eco" silently ran as Balanced.</p>
+          <p><strong>What I did.</strong> Translated the stored values correctly and logged failures that had been ignored.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap section" id="reliability">
+      <h2 class="section-title">Reliability</h2>
+      <p class="intro">Safer updates and visible feedback.</p>
+      <div class="entries">
+        <article class="entry">
+          <h3>An update could remove the driver <a class="ref" href="https://github.com/yunusemreyl/omen-space/pull/405" rel="noopener">PR #405</a></h3>
+          <p><strong>Problem.</strong> Updating right after a kernel upgrade, before rebooting, could leave the laptop with no driver at all.</p>
+          <p><strong>What I did.</strong> Traced it from my own system logs, made the update build first and be safe to interrupt, and added an optional Repair button.</p>
+        </article>
+        <article class="entry">
+          <h3>Messages that never appeared <a class="ref" href="https://github.com/yunusemreyl/omen-space/pull/432" rel="noopener">PR #432</a></h3>
+          <p><strong>Problem.</strong> The app's three confirmation messages were silently dropped.</p>
+          <p><strong>What I did.</strong> Added the missing overlay to the main window.</p>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="wrap foot">
+    <p>© <span id="year">2026</span> Ettore Ciambra Senatore · São Paulo, Brazil</p>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>

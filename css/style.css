@@ -101,6 +101,28 @@ h1 em { font-style: normal; color: var(--accent); }
 .links a::after { content: " ↗"; }
 .links a:hover { text-decoration: underline; text-underline-offset: 4px; }
 
+.card.clickable { position: relative; cursor: pointer; }
+.card h3 a.stretch { text-decoration: none; }
+.card h3 a.stretch::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius); }
+.card.clickable .links { flex-wrap: wrap; }
+.card.clickable .links a:not(.more) { position: relative; z-index: 1; }
+.links a.more::after { content: " →"; position: static; }
+
+/* Detail pages */
+.page-head { border-top: 0; }
+.toc { margin-top: 28px; }
+.toc a { text-decoration: none; }
+.intro { color: var(--muted); margin: -16px 0 24px; max-width: 70ch; }
+.entries { display: grid; gap: 16px; }
+.entry { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px; display: grid; gap: 8px; }
+.entry h3 { font-size: 1.1rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+.entry p { color: var(--muted); }
+.entry strong { color: var(--text); }
+.ref, .reports a, .intro a, .entry p a, .lead a { color: var(--accent); }
+.ref { font-size: .85rem; font-weight: 600; }
+.reports { display: grid; gap: 10px; color: var(--muted); }
+.reports span { font-size: .85rem; font-weight: 600; color: var(--text); margin-inline: 6px; }
+
 /* Timeline */
 .timeline { display: grid; gap: 32px; border-left: 2px solid var(--line); margin-left: 6px; }
 .timeline > li { position: relative; padding-left: 28px; display: grid; grid-template-columns: 180px 1fr; gap: 24px; }
