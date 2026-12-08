@@ -63,7 +63,7 @@
         <div class="skills" aria-label="Skills">
           <div><h3>Development</h3><ul class="chips"><li>Python</li><li>TypeScript</li><li>Go</li><li>Rust</li><li>C/C++ (ESP32)</li><li>Bash</li><li>SQL</li><li>FastAPI</li><li>Node.js, Express</li><li>React</li><li>Svelte</li><li>Three.js</li></ul></div>
           <div><h3>Data &amp; messaging</h3><ul class="chips"><li>PostgreSQL</li><li>SQLite</li><li>RabbitMQ</li><li>MQTT</li></ul></div>
-          <div><h3>Cloud &amp; IaC</h3><ul class="chips"><li>AWS (VPC, EKS, IAM, KMS, S3, CloudWatch)</li><li>Terraform</li><li>GitHub OIDC to AWS</li></ul></div>
+          <div><h3>Cloud &amp; IaC</h3><ul class="chips"><li>AWS (VPC, EKS, IAM, KMS, S3, CloudWatch)</li><li>Azure (VNet, NSG, Private Link, Policy, Entra ID)</li><li>Terraform</li><li>GitHub OIDC to AWS and Azure</li></ul></div>
           <div><h3>Containers &amp; platform</h3><ul class="chips"><li>Kubernetes (EKS)</li><li>Helm</li><li>ArgoCD</li><li>Docker</li><li>Docker Compose</li><li>Linux, systemd</li><li>Caddy</li></ul></div>
           <div><h3>CI/CD &amp; DevSecOps</h3><ul class="chips"><li>GitHub Actions</li><li>Checkov</li><li>TFLint</li><li>Trivy</li><li>CodeQL</li><li>Gitleaks</li><li>Dependabot</li></ul></div>
           <div><h3>Observability</h3><ul class="chips"><li>Prometheus</li><li>Grafana</li><li>Loki</li></ul></div>
@@ -91,6 +91,25 @@
           <ul class="chips"><li>AWS</li><li>Terraform</li><li>EKS</li><li>ArgoCD</li><li>GitHub Actions</li><li>Prometheus</li></ul>
           <div class="links">
             <a href="https://github.com/EttoreCSenatore/aws-eks-platform" rel="noopener">Source</a>
+          </div>
+        </article>
+
+        <article class="card featured">
+          <div class="card-head">
+            <h3>Azure Landing Zone</h3>
+            <span class="tag">Cloud · DevSecOps</span>
+          </div>
+          <p>A small, secure-by-default Azure foundation in Terraform: hub-and-spoke networks, deny-by-default NSGs, a storage account reachable only through a private endpoint, and Terraform state in Azure Storage. GitHub Actions deploys it through OIDC, so no Azure secret is stored anywhere.</p>
+          <ul class="bullets">
+            <li>Hub with shared private endpoints and Private Link DNS linked to every spoke; spokes peered only to the hub; no implicit internet egress; Azure Policy for allowed regions and required tags</li>
+            <li>Two managed identities with federated credentials: pull requests plan with a read-only identity, and only the approved production environment can apply; a weekly job flags drift</li>
+            <li>Remote state with Entra ID only (account keys disabled), versioning, soft delete, zone and geo redundancy and a delete lock</li>
+            <li>Reusable modules with 18 <code>terraform test</code> runs on a mocked provider; TFLint, Checkov and Gitleaks in CI and locally through Docker; bilingual Docusaurus docs (English and Português) with a decision log</li>
+          </ul>
+          <ul class="chips"><li>Azure</li><li>Terraform</li><li>Private Link</li><li>Entra ID</li><li>GitHub Actions</li><li>Checkov</li></ul>
+          <div class="links">
+            <a href="https://github.com/EttoreCSenatore/azure-landing-zone" rel="noopener">Source</a>
+            <a href="https://ettorecsenatore.github.io/azure-landing-zone/" rel="noopener">Documentation</a>
           </div>
         </article>
 
@@ -373,7 +392,7 @@
 
     <section class="wrap section contact" id="contact">
       <h2 class="section-title"><span>04</span> Contact</h2>
-      <p class="lead"><strong>Available for remote contract and full-time work</strong> with teams in the US, Canada and Europe (US time zones, English or Portuguese). I help with AWS infrastructure, Terraform, CI/CD with built-in security scanning, Kubernetes and observability.</p>
+      <p class="lead"><strong>Available for remote contract and full-time work</strong> with teams in the US, Canada and Europe (US time zones, English or Portuguese). I help with AWS and Azure infrastructure, Terraform, CI/CD with built-in security scanning, Kubernetes and observability.</p>
       <div class="cta">
         <a class="btn primary" href="mailto:ettorecs@gmail.com?subject=Cloud%2FDevOps%20work">Hire me: ettorecs@gmail.com</a>
         <a class="btn" href="https://www.linkedin.com/in/ettoresenatore/" rel="noopener">Message me on LinkedIn</a>
