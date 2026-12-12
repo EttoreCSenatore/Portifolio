@@ -277,9 +277,10 @@
             <h3><a class="stretch" href="omen-space.html">OMEN Space contributions</a></h3>
             <span class="tag">Open source · Linux</span>
           </div>
-          <p>Features and fixes contributed upstream to OMEN Space, an open-source fan, thermal, battery, lighting and network command centre for HP OMEN and VICTUS laptops on Linux (about 290 stars). Twenty of my pull requests are merged, each found and tested on my own OMEN laptop, plus detailed hardware bug reports.</p>
+          <p>Features and fixes contributed upstream to OMEN Space, an open-source fan, thermal, battery, lighting and network command centre for HP OMEN and VICTUS laptops on Linux (about 290 stars). Twenty-nine of my pull requests are merged, most found and tested on my own OMEN laptop, plus detailed hardware bug reports.</p>
           <ul class="bullets">
             <li>Designed and built the network tools, a Linux take on OMEN Gaming Hub's Network Booster, planned in an issue and shipped in staged pull requests: latency and history monitor, bufferbloat reduction with CAKE, game traffic priority (nftables, cgroups), per-app usage and bandwidth limits, and Dual Force (games over Ethernet, everything else over Wi-Fi)</li>
+            <li>Designed and built a Security tab: a protection status page, per-action authorization with polkit, change history, trial-and-revert undervolting, camera and microphone privacy controls, and USB and network alerts</li>
             <li>New features: an opt-in Feral GameMode trigger that switches the power profile and fans while a game runs and restores them afterwards; back up and restore all settings to one file; battery time remaining and time to full</li>
             <li>Keyboard lighting: drives the keyboard through the standard Linux LED class when a driver exposes it (including the new hp-omen-extra driver), reaches KDE and GNOME through uleds with two-way sync, a working <code>rgb set-global</code> in the CLI, and a fix for a GUI crash when changing effect or colour while the lights are off</li>
             <li>Fan and power: correct RPM readback, no stuck max boost, TCC restore and no phantom lightbar writes on the 878A board; App Profiles apply the saved fan mode and "Eco" profile; live cTGP and Dynamic Boost state in the CLI; safe battery-care fallback</li>
