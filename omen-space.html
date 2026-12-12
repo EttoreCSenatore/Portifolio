@@ -6,7 +6,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>OMEN Space contributions · Ettore Senatore</title>
-  <meta name="description" content="What Ettore Senatore built and fixed upstream in OMEN Space: 20 merged pull requests, hardware bug reports and measured results.">
+  <meta name="description" content="What Ettore Senatore built and fixed upstream in OMEN Space: 29 merged pull requests, hardware bug reports and measured results.">
   <meta name="theme-color" content="#0e1116">
   <meta property="og:title" content="OMEN Space contributions · Ettore Senatore">
   <meta property="og:description" content="Network tools, GameMode automation, keyboard lighting and fan fixes merged into an open-source Linux project.">
@@ -40,13 +40,13 @@
     <section class="wrap section page-head">
       <p class="eyebrow">Open-source contributions</p>
       <h1>OMEN Space: what I did</h1>
-      <p class="lead"><a href="https://github.com/yunusemreyl/omen-space" rel="noopener">OMEN Space</a> is an open-source command centre for fans, temperatures, battery, lighting and network on HP OMEN and VICTUS laptops under Linux. The project and its core are the work of its maintainer and contributors. This page covers my part: 20 merged pull requests and the bug reports that came before them, tested on my own OMEN 15-ek0xxx (board 878A).</p>
+      <p class="lead"><a href="https://github.com/yunusemreyl/omen-space" rel="noopener">OMEN Space</a> is an open-source command centre for fans, temperatures, battery, lighting and network on HP OMEN and VICTUS laptops under Linux. The project and its core are the work of its maintainer and contributors. This page covers my part: 29 merged pull requests and the bug reports that came before them, tested on my own OMEN 15-ek0xxx (board 878A) wherever that hardware could exercise them.</p>
       <div class="cta">
         <a class="btn primary" href="https://github.com/yunusemreyl/omen-space/pulls?q=is%3Apr+author%3AEttoreCSenatore+is%3Amerged" rel="noopener">Merged pull requests</a>
         <a class="btn" href="./#projects">Back to projects</a>
       </div>
       <ul class="chips toc">
-        <li><a href="#reports">Bug reports</a></li><li><a href="#network">Network tools</a></li><li><a href="#features">New features</a></li><li><a href="#lighting">Keyboard lighting</a></li><li><a href="#fans">Fans and power</a></li><li><a href="#reliability">Reliability</a></li>
+        <li><a href="#reports">Bug reports</a></li><li><a href="#network">Network tools</a></li><li><a href="#security">Security tab</a></li><li><a href="#features">New features</a></li><li><a href="#lighting">Keyboard lighting</a></li><li><a href="#fans">Fans and power</a></li><li><a href="#reliability">Reliability</a></li>
       </ul>
     </section>
 
@@ -94,6 +94,38 @@
           <h3>Games from any launcher <a class="ref" href="https://github.com/yunusemreyl/omen-space/pull/464" rel="noopener">PR #464</a></h3>
           <p><strong>Problem.</strong> Heroic, Lutris and similar games ran inside the launcher's group, so the network rules could not single them out.</p>
           <p><strong>What I did.</strong> A helper running as the desktop user asks Feral GameMode which processes are games, so priority and Dual Force apply to them without per-game setup.</p>
+        </article>
+        <article class="entry">
+          <h3>Status that stayed wrong after boot <a class="ref" href="https://github.com/yunusemreyl/omen-space/pull/476" rel="noopener">PR #476</a></h3>
+          <p><strong>Problem.</strong> The Network page could keep showing an error from the first seconds after boot, while everything was in fact working.</p>
+          <p><strong>What I did.</strong> Treated "waiting for the network" as a normal state and refreshed the status while the page is open.</p>
+        </article>
+        <article class="entry">
+          <h3>Dual Force and VPNs <a class="ref" href="https://github.com/yunusemreyl/omen-space/pull/498" rel="noopener">PR #498</a></h3>
+          <p><strong>Problem.</strong> With Dual Force on, a VPN showed as connected but traffic still went out outside it, because some VPNs put their default route in a separate routing table.</p>
+          <p><strong>What I did.</strong> Dual Force now checks every routing table, steps aside while a VPN is connected and comes back when it disconnects.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap section" id="security">
+      <h2 class="section-title">Security tab</h2>
+      <p class="intro">A new tab for seeing how well the laptop is protected and for making a daemon that runs as root safer to have installed, delivered in steps.</p>
+      <div class="entries">
+        <article class="entry">
+          <h3>Security status <a class="ref" href="https://github.com/yunusemreyl/omen-space/pull/490" rel="noopener">PR #490</a></h3>
+          <p><strong>Problem.</strong> The app showed nothing about the basics of the machine's protection.</p>
+          <p><strong>What I did.</strong> A read-only overview with a clear rating and fix hint for checks such as Secure Boot, signed kernel modules, TPM, kernel lockdown, CPU mitigations and BIOS version, in the app and the CLI.</p>
+        </article>
+        <article class="entry">
+          <h3>Authorization levels <a class="ref" href="https://github.com/yunusemreyl/omen-space/pull/491" rel="noopener">PR #491</a></h3>
+          <p><strong>Problem.</strong> Hardware controls did not distinguish everyday changes from sensitive ones.</p>
+          <p><strong>What I did.</strong> Per-action authorization with polkit: everyday controls such as fans and lighting work without a prompt for the local session, while voltage, power limits, GPU switching and similar actions ask for the administrator password.</p>
+        </article>
+        <article class="entry">
+          <h3>History, undervolt safety, privacy and alerts <a class="ref" href="https://github.com/yunusemreyl/omen-space/pull/495" rel="noopener">PR #495</a></h3>
+          <p><strong>Problem.</strong> No record of who changed what, a bad voltage offset could freeze the machine, and there was no simple control over the camera or warning about new devices.</p>
+          <p><strong>What I did.</strong> A change history; large undervolt offsets applied on trial and reverted unless confirmed; turning off the built-in camera and muting the microphone; and opt-in alerts for new USB devices and programs listening on the network. The maintainer merged these four steps together.</p>
         </article>
       </div>
     </section>
@@ -176,6 +208,16 @@
           <p><strong>Problem.</strong> The saved fan mode was never applied, and "Eco" silently ran as Balanced.</p>
           <p><strong>What I did.</strong> Translated the stored values correctly and logged failures that had been ignored.</p>
         </article>
+        <article class="entry">
+          <h3>Undervolt lost on every reboot <a class="ref" href="https://github.com/yunusemreyl/omen-space/pull/485" rel="noopener">PR #485</a></h3>
+          <p><strong>Problem.</strong> The crash guard treated every normal restart as a crash and reset the voltage offsets.</p>
+          <p><strong>What I did.</strong> Offsets are now reset only after an unclean shutdown.</p>
+        </article>
+        <article class="entry">
+          <h3>GPU stuck at base power on another model <a class="ref" href="https://github.com/yunusemreyl/omen-space/pull/488" rel="noopener">PR #488</a></h3>
+          <p><strong>Problem.</strong> On the OMEN Transcend 14 the graphics card stayed at its base power in every profile.</p>
+          <p><strong>What I did.</strong> Traced the missing firmware call in the driver and enabled it for that board. I do not own this model, so I asked for it to be tested on real hardware.</p>
+        </article>
       </div>
     </section>
 
@@ -192,6 +234,16 @@
           <h3>Messages that never appeared <a class="ref" href="https://github.com/yunusemreyl/omen-space/pull/432" rel="noopener">PR #432</a></h3>
           <p><strong>Problem.</strong> The app's three confirmation messages were silently dropped.</p>
           <p><strong>What I did.</strong> Added the missing overlay to the main window.</p>
+        </article>
+        <article class="entry">
+          <h3>GPU shown as idle with an external monitor <a class="ref" href="https://github.com/yunusemreyl/omen-space/pull/496" rel="noopener">PR #496</a></h3>
+          <p><strong>Problem.</strong> With a screen connected to the dedicated GPU, the monitoring page showed no temperature, power or load.</p>
+          <p><strong>What I did.</strong> The daemon now samples the card while one of its displays is connected.</p>
+        </article>
+        <article class="entry">
+          <h3>GPU clock never displayed <a class="ref" href="https://github.com/yunusemreyl/omen-space/pull/497" rel="noopener">PR #497</a></h3>
+          <p><strong>Problem.</strong> The GPU frequency field was always empty.</p>
+          <p><strong>What I did.</strong> Added the reading to the daemon and showed it in the app.</p>
         </article>
       </div>
     </section>
