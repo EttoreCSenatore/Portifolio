@@ -291,6 +291,26 @@
           </div>
         </article>
 
+        <article class="card">
+          <div class="card-head">
+            <h3>Sintonia</h3>
+            <span class="tag">Linux · Audio · Open source</span>
+          </div>
+          <p>A Linux app for the SteelSeries Arctis Nova 7 headset, which has no official Linux software: it does what SteelSeries GG and Sonar do on Windows, and a bit more. A user service talks to the headset over USB HID and builds the audio graph in PipeWire; a GTK 4 app, a tray icon and a CLI control it. <em>Sintonia</em> is Portuguese for tuning in.</p>
+          <ul class="bullets">
+            <li>Released as v0.7: Sonar-style Game, Chat, Media and Aux channels with per-app routing and the headset&#39;s ChatMix wheel, all headset settings (sidetone, mic, limiter, auto-off, on-device EQ) and battery notifications</li>
+            <li>10-band parametric EQ on every channel with a live curve, presets and AutoEq import; every change applies live without interrupting playback</li>
+            <li>Sintonia Mic with WebRTC noise reduction and its own EQ, virtual 7.1 surround with an HRTF, and a streamer mode that gives OBS its own mix</li>
+            <li>Efficient by design: processing is connected only while an app records it, which cut idle CPU from about 32% to 4% of one core</li>
+            <li>USB protocol reverse-engineered and documented; CI builds in a Fedora container with clippy, tests and cargo-deny; bilingual docs (Português and English); AGPL-3.0</li>
+          </ul>
+          <ul class="chips"><li>Rust</li><li>GTK 4</li><li>PipeWire</li><li>USB HID</li><li>DSP</li><li>Docusaurus</li><li>GitHub Actions</li></ul>
+          <div class="links">
+            <a href="https://github.com/EttoreCSenatore/sintonia" rel="noopener">Source</a>
+            <a href="https://ettorecsenatore.github.io/sintonia/" rel="noopener">Documentation</a>
+          </div>
+        </article>
+
       </div>
     </section>
 
