@@ -3,6 +3,8 @@
 #
 # Check a fact in the repository before writing it here (README, releases, code), not in an old card.
 
+off_site = ["Portifolio"]        # public repositories that stay off the site on purpose (read by _src/freshness.py)
+
 [facts]                          # used in any text as {{name}}
 omen_prs = 37                    # gh search prs --author EttoreCSenatore --repo omenspace/omen-space --merged --limit 200 --json number --jq length
 omen_prs_date = "24 December 2026"

@@ -1,0 +1,27 @@
+# Compares the facts on the site with GitHub once a week and keeps one issue with what is out of date.
+# It never edits the site.
+name: freshness
+
+on:
+  schedule:
+    - cron: "17 9 * * 1" # Mondays at 09:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: freshness # two runs at once could open two issues
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: python3 _src/freshness.py --issue
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
