@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" font-family="Instrument Sans">
+<rect width="1200" height="630" fill="#fff"/>
+<g transform="translate(72 58) scale(1.45)" fill="none" stroke-width="4.5" stroke-linejoin="round"><path stroke="#0b5cad" d="M2 8H9L16 16"/><path stroke="#00835a" d="M2 24H9L16 16"/><path stroke="#cf2f27" d="M30 8H23L16 16"/><path stroke="#c28400" d="M30 24H23L16 16"/><circle cx="16" cy="16" r="5.5" fill="#fff" stroke="#12171d" stroke-width="3"/></g>
+<text x="134" y="92" font-size="32" font-weight="600" letter-spacing="-.4" fill="#12171d">Ettore Senatore</text>
+<text x="1128" y="92" font-size="28" text-anchor="end" fill="#4b5662">Cloud and DevOps engineer</text>
+<text x="68" y="212" font-size="82" font-weight="600" letter-spacing="-3.2" fill="#12171d">Secure cloud infrastructure,</text>
+<text x="68" y="298" font-size="82" font-weight="600" letter-spacing="-3.2" fill="#12171d">built in the open</text>
+<g fill="none" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+<path stroke="#0b5cad" d="M85.2 392.0H541.6"/>
+<path stroke="#00835a" d="M85.2 404H302.1Q313.4 404 313.4 415V527.4Q313.4 567.0 365.3 567.0H769.8"/>
+<path stroke="#cf2f27" d="M541.6 392.0H1062.2Q1116.8 392.0 1116.8 433.8V438.1Q1116.8 479.8 1062.2 479.8H313.4"/>
+<path stroke="#c28400" d="M541.6 579H998.0"/>
+</g><g fill="#fff" stroke="#12171d" stroke-width="5">
+<circle cx="769.8" cy="573" r="16"/>
+<circle cx="85.2" cy="398" r="16"/>
+<circle cx="313.4" cy="398" r="16"/>
+<circle cx="541.6" cy="573" r="16"/>
+<circle cx="313.4" cy="479.8" r="16"/>
+<circle cx="541.6" cy="392.0" r="16"/>
+<circle cx="998.0" cy="392.0" r="12"/>
+<circle cx="769.8" cy="392.0" r="12"/>
+<circle cx="541.6" cy="479.8" r="12"/>
+<circle cx="998.0" cy="579" r="12"/>
+<circle cx="769.8" cy="479.8" r="12"/>
+<circle cx="998.0" cy="479.8" r="12"/>
+</g></svg>

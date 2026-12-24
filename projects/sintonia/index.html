@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<!-- Built by _src/build.py. Edit the files in _src/, not this one. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Sintonia · Ettore Senatore</title>
+  <meta name="description" content="The SteelSeries Arctis Nova 7 headset has no official Linux software, so I wrote it: mixer, equaliser, noise-reduced microphone and surround.">
+  <link rel="canonical" href="https://ettorecsenatore.github.io/Portifolio/projects/sintonia/">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f1419" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ettore Senatore">
+  <meta property="og:title" content="Sintonia · Ettore Senatore">
+  <meta property="og:description" content="The SteelSeries Arctis Nova 7 headset has no official Linux software, so I wrote it: mixer, equaliser, noise-reduced microphone and surround.">
+  <meta property="og:url" content="https://ettorecsenatore.github.io/Portifolio/projects/sintonia/">
+  <meta property="og:image" content="https://ettorecsenatore.github.io/Portifolio/assets/social/home.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Ettore Senatore, cloud and DevOps engineer. Below the name, projects drawn as stops on four coloured lines.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../../assets/fonts/instrument-sans-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/instrument-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../css/style.css">
+  <script src="../../js/theme.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site">
+    <div class="wrap">
+      <a class="brand" href="../../">
+        <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path class="t1" d="M2 8H9L16 16"/><path class="t2" d="M2 24H9L16 16"/><path class="t3" d="M30 8H23L16 16"/><path class="t4" d="M30 24H23L16 16"/><circle cx="16" cy="16" r="5.5"/></svg>
+        <span>Ettore Senatore</span>
+      </a>
+      <nav aria-label="Main">
+        <ul id="menu">
+          <li><a href="../../#projects" aria-current="true">Projects</a></li>
+          <li><a href="../../#experience">Experience</a></li>
+          <li><a href="../../#skills">Skills</a></li>
+          <li><a href="../../#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <button id="theme" class="theme" type="button" aria-label="Switch between light and dark">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="project">
+      <header class="wrap project-head">
+        <div>
+          <p class="crumb"><a href="../../#projects">All projects</a></p>
+          <h1>Sintonia</h1><p class="means">Portuguese for “tuning in”</p>
+          <p class="lead">My headset, a SteelSeries Arctis Nova 7, has no official Linux software. So I wrote an app that brings its mixer, equaliser and microphone clean-up to Linux.</p>
+          <p class="actions">
+            <a class="btn primary" href="https://github.com/EttoreCSenatore/sintonia" rel="noopener">Source</a>
+            <a class="btn" href="https://ettorecsenatore.github.io/sintonia/" rel="noopener">Documentation</a>
+          </p>
+        </div>
+        <dl class="facts">
+          <div><dt>Role</dt><dd>Author</dd></div>
+          <div><dt>Status</dt><dd>v0.8.1</dd></div>
+          <div><dt>Built with</dt><dd>Rust, GTK 4, PipeWire, USB HID</dd></div>
+          <div><dt>Licence</dt><dd>AGPL-3.0</dd></div>
+        </dl>
+      </header>
+      <figure class="wrap picture">
+        <img src="../../assets/projects/sintonia-large.webp" width="864" height="540" alt="Sintonia&#x27;s equaliser with a ten-band curve." fetchpriority="high"><figcaption>The ten-band equaliser.</figcaption>
+      </figure>
+      <div class="wrap story">
+<section>
+  <h2>What it does</h2>
+  <div>
+    <ul>
+      <li>Splits sound into Game, Chat, Media and Aux channels, sends each app to its channel, and makes the headset's ChatMix wheel work.</li>
+      <li>Gives every channel a ten-band equaliser with a live curve, presets and AutoEq import. Changes apply without a gap in the sound.</li>
+      <li>Cleans up the microphone, adds virtual 7.1 surround, and gives streamers a separate mix.</li>
+      <li>Controls the headset's own settings from a window, a tray icon or the command line, in English or Portuguese.</li>
+    </ul>
+  </div>
+</section>
+<section>
+  <h2>How it's built</h2>
+  <div>
+    <p>A background service in Rust talks to the headset over USB and builds the audio path in PipeWire. A GTK 4 app controls it. The open-source <a href="https://github.com/Sapd/HeadsetControl" rel="noopener">HeadsetControl</a> project already knew part of the USB protocol. I started there, captured the rest from my own headset and documented it.</p>
+  </div>
+</section>
+<section>
+  <h2>Making it light</h2>
+  <div>
+    <p>The first version used about 32% of one processor core even when nothing was recording. Connecting the audio processing only while an app uses it brought that down to about 4%.</p>
+  </div>
+</section>
+      </div>
+      <nav class="wrap lines-nav" aria-label="Projects on the same lines">
+        <h2><span class="ln l4" aria-hidden="true">4</span> Linux &amp; systems</h2>
+        <ol class="strip s4"><li><a href="../../projects/atalaia/">Atalaia</a></li><li><a href="../../projects/omen-space/">OMEN Space</a></li><li class="here"><span aria-current="page">Sintonia</span></li></ol>
+      </nav>
+    </article>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p>© <span id="year">2026</span> Ettore Ciambra Senatore, São Paulo, Brazil</p>
+      <p><a href="https://github.com/EttoreCSenatore/Portifolio" rel="noopener">Source of this site</a></p>
+    </div>
+  </footer>
+  <script src="../../js/main.js" defer></script>
+</body>
+</html>

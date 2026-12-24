@@ -1,0 +1,23 @@
+<section>
+  <h2>What it does</h2>
+  <div>
+    <ul>
+      <li>Splits sound into Game, Chat, Media and Aux channels, sends each app to its channel, and makes the headset's ChatMix wheel work.</li>
+      <li>Gives every channel a ten-band equaliser with a live curve, presets and AutoEq import. Changes apply without a gap in the sound.</li>
+      <li>Cleans up the microphone, adds virtual 7.1 surround, and gives streamers a separate mix.</li>
+      <li>Controls the headset's own settings from a window, a tray icon or the command line, in English or Portuguese.</li>
+    </ul>
+  </div>
+</section>
+<section>
+  <h2>How it's built</h2>
+  <div>
+    <p>A background service in Rust talks to the headset over USB and builds the audio path in PipeWire. A GTK 4 app controls it. The open-source <a href="https://github.com/Sapd/HeadsetControl" rel="noopener">HeadsetControl</a> project already knew part of the USB protocol. I started there, captured the rest from my own headset and documented it.</p>
+  </div>
+</section>
+<section>
+  <h2>Making it light</h2>
+  <div>
+    <p>The first version used about 32% of one processor core even when nothing was recording. Connecting the audio processing only while an app uses it brought that down to about 4%.</p>
+  </div>
+</section>

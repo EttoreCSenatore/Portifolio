@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<!-- Built by _src/build.py. Edit the files in _src/, not this one. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>AWS EKS Platform · Ettore Senatore</title>
+  <meta name="description" content="A Kubernetes platform on AWS, all in Terraform. The pipeline scans and plans each change, applies it from a separate production environment, and never stores an AWS key.">
+  <link rel="canonical" href="https://ettorecsenatore.github.io/Portifolio/projects/aws-eks-platform/">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f1419" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ettore Senatore">
+  <meta property="og:title" content="AWS EKS Platform · Ettore Senatore">
+  <meta property="og:description" content="A Kubernetes platform on AWS, all in Terraform. The pipeline scans and plans each change, applies it from a separate production environment, and never stores an AWS key.">
+  <meta property="og:url" content="https://ettorecsenatore.github.io/Portifolio/projects/aws-eks-platform/">
+  <meta property="og:image" content="https://ettorecsenatore.github.io/Portifolio/assets/social/home.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Ettore Senatore, cloud and DevOps engineer. Below the name, projects drawn as stops on four coloured lines.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../../assets/fonts/instrument-sans-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/instrument-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../css/style.css">
+  <script src="../../js/theme.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site">
+    <div class="wrap">
+      <a class="brand" href="../../">
+        <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path class="t1" d="M2 8H9L16 16"/><path class="t2" d="M2 24H9L16 16"/><path class="t3" d="M30 8H23L16 16"/><path class="t4" d="M30 24H23L16 16"/><circle cx="16" cy="16" r="5.5"/></svg>
+        <span>Ettore Senatore</span>
+      </a>
+      <nav aria-label="Main">
+        <ul id="menu">
+          <li><a href="../../#projects" aria-current="true">Projects</a></li>
+          <li><a href="../../#experience">Experience</a></li>
+          <li><a href="../../#skills">Skills</a></li>
+          <li><a href="../../#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <button id="theme" class="theme" type="button" aria-label="Switch between light and dark">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="project">
+      <header class="wrap project-head">
+        <div>
+          <p class="crumb"><a href="../../#projects">All projects</a></p>
+          <h1>AWS EKS Platform</h1>
+          <p class="lead">A Kubernetes platform on AWS where every change is meant to go through a pull request, a security scan and a person who approves it.</p>
+          <p class="actions">
+            <a class="btn primary" href="https://github.com/EttoreCSenatore/aws-eks-platform" rel="noopener">Source</a>
+          </p>
+        </div>
+        <dl class="facts">
+          <div><dt>Role</dt><dd>Author</dd></div>
+          <div><dt>Status</dt><dd>Reference platform, ready to deploy to an AWS account</dd></div>
+          <div><dt>Built with</dt><dd>AWS, Terraform, EKS, ArgoCD, GitHub Actions, Prometheus</dd></div>
+          <div><dt>Licence</dt><dd>MIT</dd></div>
+        </dl>
+      </header>
+      <figure class="wrap picture">
+        <svg class="art" viewBox="0 0 560 350" role="img" aria-label="The route of a change: pull request, scan, plan, human approval, apply, cluster."><path class="track t1" d="M70 118H448Q506 118 506 176Q506 234 448 234H70"/><g class="dots"><circle class="stop" cx="70" cy="118" r="11"/><circle class="stop" cx="259" cy="118" r="11"/><circle class="stop" cx="448" cy="118" r="11"/><circle class="stop big" cx="448" cy="234" r="15"/><circle class="stop" cx="259" cy="234" r="11"/><circle class="stop full" cx="70" cy="234" r="15"/></g><g class="names"><text x="56" y="86">Pull request</text><text x="259" y="86" text-anchor="middle">Scan</text><text x="448" y="86" text-anchor="middle">Plan</text><text x="448" y="280" text-anchor="middle">Approve</text><text x="259" y="280" text-anchor="middle">Apply</text><text x="56" y="280">Cluster</text><text class="note" x="448" y="304" text-anchor="middle">by a person</text><text class="note" x="56" y="304">kept in sync by ArgoCD</text></g></svg>
+      </figure>
+      <div class="wrap story">
+<section>
+  <h2>Why I built it</h2>
+  <div>
+    <p>Most Kubernetes examples stop once the cluster is running. This one is about everything around it: who reviews a change, who is allowed to apply it, and how the cluster stays the way Git says it should be.</p>
+  </div>
+</section>
+<section>
+  <h2>How a change gets in</h2>
+  <div>
+    <ol>
+      <li>A pull request runs formatting, validation, TFLint, Checkov and Gitleaks. Checkov's findings also go to GitHub's Security tab.</li>
+      <li>Terraform plans the change with a read-only AWS role and posts the plan as a comment.</li>
+      <li>After the merge, the apply job runs in a separate production environment, where a reviewer can be required. Only that environment may use the role that writes.</li>
+      <li>Inside the cluster, ArgoCD takes the workloads from Git and undoes anything changed by hand.</li>
+    </ol>
+  </div>
+</section>
+<section>
+  <h2>What protects it</h2>
+  <div>
+    <ul>
+      <li>No AWS key is stored. GitHub signs in with short-lived OIDC credentials, using one role to plan and another to apply.</li>
+      <li>Nodes run in private subnets across three availability zones, and Kubernetes secrets are encrypted with KMS.</li>
+      <li>Pods can't reach the node's credentials, run under the restricted Pod Security Standard, and only talk to what a network policy allows.</li>
+      <li>Every scanner finding I accepted is listed in the repository with the reason.</li>
+    </ul>
+  </div>
+</section>
+<section>
+  <h2>What it costs</h2>
+  <div>
+    <p>It's meant to be built, tried and removed. Spot nodes, a single NAT gateway in the dev environment, short log retention and a one-click destroy workflow keep the bill down.</p>
+  </div>
+</section>
+      </div>
+      <nav class="wrap lines-nav" aria-label="Projects on the same lines">
+        <h2><span class="ln l1" aria-hidden="true">1</span> Cloud &amp; platform</h2>
+        <ol class="strip s1"><li class="here"><span aria-current="page">AWS EKS Platform</span></li><li><a href="../../projects/azure-landing-zone/">Azure Landing Zone</a></li><li><a href="../../projects/slicepizza/">SlicePizza</a></li></ol>
+        <h2><span class="ln l2" aria-hidden="true">2</span> Security &amp; networks</h2>
+        <ol class="strip s2"><li class="here"><span aria-current="page">AWS EKS Platform</span></li><li><a href="../../projects/azure-landing-zone/">Azure Landing Zone</a></li><li><a href="../../projects/confere/">Confere</a></li><li><a href="../../projects/atalaia/">Atalaia</a></li><li><a href="../../projects/omen-space/">OMEN Space</a></li></ol>
+      </nav>
+    </article>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p>© <span id="year">2026</span> Ettore Ciambra Senatore, São Paulo, Brazil</p>
+      <p><a href="https://github.com/EttoreCSenatore/Portifolio" rel="noopener">Source of this site</a></p>
+    </div>
+  </footer>
+  <script src="../../js/main.js" defer></script>
+</body>
+</html>

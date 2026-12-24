@@ -1,2 +1,14 @@
-// Applies the saved theme before first paint to avoid a flash. Kept external so the CSP can forbid inline scripts.
-try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
+// Runs before the first paint, so a saved theme never flashes. An external file because the CSP forbids inline scripts.
+(function () {
+  var root = document.documentElement;
+  root.classList.add('js'); // the theme button only shows when it can work
+  var colours = { light: '#ffffff', dark: '#0f1419' };
+  window.setTheme = function (theme) {
+    root.dataset.theme = theme;
+    document.querySelectorAll('meta[name="theme-color"]').forEach(function (meta) { meta.content = colours[theme]; });
+  };
+  try {
+    var saved = localStorage.getItem('theme');
+    if (saved === 'light' || saved === 'dark') window.setTheme(saved);
+  } catch (e) { /* storage is blocked: follow the system */ }
+})();

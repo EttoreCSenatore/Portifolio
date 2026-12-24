@@ -1,0 +1,28 @@
+<section>
+  <h2>What it does</h2>
+  <div>
+    <ul>
+      <li>Reads the public catalogue of Tivolli Sports, a Brazilian store, at about one request per second, and refreshes the most viewed products every 15 minutes.</li>
+      <li>Answers searches in Portuguese or English with rules instead of an AI model, so there's no API key and no cost per question.</li>
+      <li>Compares products, charts their price history, and sends price-drop and restock alerts without asking for an account.</li>
+    </ul>
+  </div>
+</section>
+<section>
+  <h2>Built to run alone</h2>
+  <div>
+    <p>The database is backed up every day and a restore is tested every week. A weekly live check fails if the store changes its pages, and products that disappear are marked as gone instead of quietly going stale.</p>
+  </div>
+</section>
+<section>
+  <h2>Security</h2>
+  <div>
+    <p>The image proxy can't be turned against internal addresses, rate limits can't be dodged with a forged address, and the container runs read-only and without root.</p>
+  </div>
+</section>
+<section>
+  <h2>Responsible use</h2>
+  <div>
+    <p>It collects no personal data. Anyone who runs it needs the store's permission, and the documentation explains <a href="https://ettorecsenatore.github.io/garimpo/responsible-use" rel="noopener">how to use it responsibly</a>.</p>
+  </div>
+</section>

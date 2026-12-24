@@ -1,0 +1,30 @@
+<section>
+  <h2>Why I built it</h2>
+  <div>
+    <p>I wanted the convenience of a network scanner app, but open source, running on my own machine and with no telemetry.</p>
+  </div>
+</section>
+<section>
+  <h2>What it does</h2>
+  <div>
+    <ul>
+      <li>Finds the devices on the network and works out what each one is, from ARP, mDNS, SSDP, NetBIOS and DHCP.</li>
+      <li>Keeps a history of who was online, and sends alerts through ntfy, Telegram, email or a webhook.</li>
+      <li>Looks for signs of ARP spoofing, rogue DHCP servers, exposed services and weak TLS, without needing root.</li>
+      <li>Includes ping, traceroute, DNS lookups, a port scan, Wake-on-LAN and a speed test.</li>
+    </ul>
+  </div>
+</section>
+<section>
+  <h2>Safe by design</h2>
+  <div>
+    <p>It only looks at the private networks of the machine it runs on. Active checks are off until an administrator turns them on, and every use is logged. There are no exploitation tools, on purpose.</p>
+  </div>
+</section>
+<section>
+  <h2>How it ships</h2>
+  <div>
+    <p>Each release has a Docker image and .deb and .rpm packages for amd64, arm64 and armv7, with checksums, a software bill of materials and proof of where it was built. Upgrades are tried on Debian and Fedora before every release.</p>
+    <p>Once it's running, it backs up its own database every day and tests a restore every week.</p>
+  </div>
+</section>

@@ -1,0 +1,23 @@
+<section>
+  <h2>How it works</h2>
+  <div>
+    <p>In each phase the "owner" asks for something new: put it online, tell the kitchen, survive a busy Friday. We choose the technology only after feeling the problem, and we write down why. There are 24 decision records so far.</p>
+  </div>
+</section>
+<section>
+  <h2>What it runs</h2>
+  <div>
+    <ul>
+      <li>An orders API on PostgreSQL, the menu site and a kitchen board behind a login, on one domain through Caddy.</li>
+      <li>Order events that reach Telegram through RabbitMQ. Each event is saved in the same transaction as its order, so one can't exist without the other.</li>
+      <li>Menu caching with load tests for the busy Friday, order rate limits, and container images scanned in CI.</li>
+      <li>Customer data that can be exported or erased on request.</li>
+    </ul>
+  </div>
+</section>
+<section>
+  <h2>The part we deleted</h2>
+  <div>
+    <p>We built a monitoring stack with Prometheus, Grafana and Loki, then removed it two days later. The server already had one for the whole machine, and a second would only have been more to patch. <a href="https://github.com/SenatoreTeam/SlicePizza/blob/main/docs/adr/0016-server-monitoring.md" rel="noopener">The decision record</a> explains the trade-off.</p>
+  </div>
+</section>

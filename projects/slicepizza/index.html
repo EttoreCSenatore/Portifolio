@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<!-- Built by _src/build.py. Edit the files in _src/, not this one. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>SlicePizza · Ettore Senatore</title>
+  <meta name="description" content="An ordering system for a fictional pizzeria, built by a small team to learn DevOps the honest way: hit the problem first, then pick the tool.">
+  <link rel="canonical" href="https://ettorecsenatore.github.io/Portifolio/projects/slicepizza/">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f1419" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ettore Senatore">
+  <meta property="og:title" content="SlicePizza · Ettore Senatore">
+  <meta property="og:description" content="An ordering system for a fictional pizzeria, built by a small team to learn DevOps the honest way: hit the problem first, then pick the tool.">
+  <meta property="og:url" content="https://ettorecsenatore.github.io/Portifolio/projects/slicepizza/">
+  <meta property="og:image" content="https://ettorecsenatore.github.io/Portifolio/assets/social/home.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Ettore Senatore, cloud and DevOps engineer. Below the name, projects drawn as stops on four coloured lines.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../../assets/fonts/instrument-sans-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/instrument-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../css/style.css">
+  <script src="../../js/theme.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site">
+    <div class="wrap">
+      <a class="brand" href="../../">
+        <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path class="t1" d="M2 8H9L16 16"/><path class="t2" d="M2 24H9L16 16"/><path class="t3" d="M30 8H23L16 16"/><path class="t4" d="M30 24H23L16 16"/><circle cx="16" cy="16" r="5.5"/></svg>
+        <span>Ettore Senatore</span>
+      </a>
+      <nav aria-label="Main">
+        <ul id="menu">
+          <li><a href="../../#projects" aria-current="true">Projects</a></li>
+          <li><a href="../../#experience">Experience</a></li>
+          <li><a href="../../#skills">Skills</a></li>
+          <li><a href="../../#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <button id="theme" class="theme" type="button" aria-label="Switch between light and dark">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="project">
+      <header class="wrap project-head">
+        <div>
+          <p class="crumb"><a href="../../#projects">All projects</a></p>
+          <h1>SlicePizza</h1>
+          <p class="lead">An online ordering system for a fictional pizzeria. Three of us build it in phases, and each phase starts with a problem before anyone picks a tool.</p>
+          <p class="actions">
+            <a class="btn primary" href="https://github.com/SenatoreTeam/SlicePizza" rel="noopener">Source</a>
+            <a class="btn" href="https://github.com/SenatoreTeam/SlicePizza/tree/main/docs" rel="noopener">Documentation</a>
+          </p>
+        </div>
+        <dl class="facts">
+          <div><dt>Role</dt><dd>Team project, three people</dd></div>
+          <div><dt>Status</dt><dd>v1.7.2</dd></div>
+          <div><dt>Built with</dt><dd>FastAPI, PostgreSQL, RabbitMQ, Docker, Caddy, GitHub Actions</dd></div>
+          <div><dt>Licence</dt><dd>Apache-2.0</dd></div>
+        </dl>
+      </header>
+      <figure class="wrap picture">
+        <img src="../../assets/projects/slicepizza-large.webp" width="1440" height="900" alt="The kitchen board: orders in three columns, New, In the oven and On the way." fetchpriority="high"><figcaption>The kitchen board, with made-up customers.</figcaption>
+      </figure>
+      <div class="wrap story">
+<section>
+  <h2>How it works</h2>
+  <div>
+    <p>In each phase the "owner" asks for something new: put it online, tell the kitchen, survive a busy Friday. We choose the technology only after feeling the problem, and we write down why. There are 24 decision records so far.</p>
+  </div>
+</section>
+<section>
+  <h2>What it runs</h2>
+  <div>
+    <ul>
+      <li>An orders API on PostgreSQL, the menu site and a kitchen board behind a login, on one domain through Caddy.</li>
+      <li>Order events that reach Telegram through RabbitMQ. Each event is saved in the same transaction as its order, so one can't exist without the other.</li>
+      <li>Menu caching with load tests for the busy Friday, order rate limits, and container images scanned in CI.</li>
+      <li>Customer data that can be exported or erased on request.</li>
+    </ul>
+  </div>
+</section>
+<section>
+  <h2>The part we deleted</h2>
+  <div>
+    <p>We built a monitoring stack with Prometheus, Grafana and Loki, then removed it two days later. The server already had one for the whole machine, and a second would only have been more to patch. <a href="https://github.com/SenatoreTeam/SlicePizza/blob/main/docs/adr/0016-server-monitoring.md" rel="noopener">The decision record</a> explains the trade-off.</p>
+  </div>
+</section>
+      </div>
+      <nav class="wrap lines-nav" aria-label="Projects on the same lines">
+        <h2><span class="ln l1" aria-hidden="true">1</span> Cloud &amp; platform</h2>
+        <ol class="strip s1"><li><a href="../../projects/aws-eks-platform/">AWS EKS Platform</a></li><li><a href="../../projects/azure-landing-zone/">Azure Landing Zone</a></li><li class="here"><span aria-current="page">SlicePizza</span></li></ol>
+        <h2><span class="ln l3" aria-hidden="true">3</span> Web apps &amp; games</h2>
+        <ol class="strip s3"><li class="here"><span aria-current="page">SlicePizza</span></li><li><a href="../../projects/caderneta/">Caderneta</a></li><li><a href="../../projects/sentinela-fogo/">Sentinela do Fogo</a></li><li><a href="../../projects/recompile/">RECOMPILE</a></li><li><a href="../../projects/varhub/">VARHub</a></li><li><a href="../../projects/garimpo/">Garimpo</a></li><li><a href="../../projects/confere/">Confere</a></li></ol>
+      </nav>
+    </article>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p>© <span id="year">2026</span> Ettore Ciambra Senatore, São Paulo, Brazil</p>
+      <p><a href="https://github.com/EttoreCSenatore/Portifolio" rel="noopener">Source of this site</a></p>
+    </div>
+  </footer>
+  <script src="../../js/main.js" defer></script>
+</body>
+</html>
