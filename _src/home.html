@@ -1,0 +1,126 @@
+    <section class="hero wrap" id="top">
+      <div class="hero-text">
+        <h1>Secure cloud infrastructure, built in the open</h1>
+        <p class="lead">I'm a cloud and DevOps engineer with a background in SOC analysis and QA. I work with AWS, Azure, Terraform and Kubernetes, and I use AI to take manual work out of delivery and incident response. Every project here is public, so you can check the code behind each claim.</p>
+        <p class="actions">
+          <a class="btn primary" href="#contact">Hire me</a>
+          <a class="btn" href="#projects">See the projects</a>
+          <a class="plain" href="https://github.com/EttoreCSenatore" rel="noopener">GitHub</a>
+          <a class="plain" href="https://www.linkedin.com/in/ettoresenatore/" rel="noopener">LinkedIn</a>
+        </p>
+      </div>
+      <figure class="portrait">
+        <img src="assets/images/portrait-640.webp" srcset="assets/images/portrait-320.webp 320w, assets/images/portrait-640.webp 640w" sizes="(max-width: 800px) 76px, 264px" width="640" height="800" alt="Portrait of Ettore Ciambra Senatore" fetchpriority="high">
+        <figcaption><strong>Ettore Ciambra Senatore</strong> São Paulo, Brazil. Open to remote contract and full-time work.</figcaption>
+      </figure>
+    </section>
+
+    <section class="wrap section projects" id="projects">
+      <div class="section-head">
+        <h2>{{Count}} projects on four lines</h2>
+        <p>Each line is a kind of work, and some projects sit on two. Pick a line to see only its stops.</p>
+      </div>
+      <ul class="legend" id="legend" aria-label="Lines">
+{{legend}}
+      </ul>
+      <p class="vh" id="shown" role="status"></p>
+{{map}}
+      <ul class="cards" id="cards">
+{{cards}}
+      </ul>
+    </section>
+
+    <section class="wrap section split" id="practice">
+      <h2>How I work</h2>
+      <div>
+        <p class="intro">I came to cloud work from security monitoring and testing, so I look for what breaks and what leaks before it ships. These are habits you can check, counted on 24 December 2026 across the twelve repositories behind my own and my team's projects.</p>
+        <dl class="rows">
+          <div><dt>No stored cloud keys</dt><dd>Pipelines sign in to AWS and Azure with short-lived credentials, using one identity to plan and another to apply. On Azure, applying also waits for a person's approval. <a href="https://github.com/EttoreCSenatore/azure-landing-zone/blob/main/.github/workflows/terraform.yml" rel="noopener">See the workflow</a></dd></div>
+          <div><dt>Checked before it merges</dt><dd>Nine repositories run security checks in CI: Checkov, Trivy, CodeQL, Gitleaks, gosec or dependency audits, depending on the project.</dd></div>
+          <div><dt>A known supply chain</dt><dd>Nine pin every GitHub Action to an exact commit, four generate a software bill of materials, and Dependabot watches all twelve.</dd></div>
+          <div><dt>Backups that restore</dt><dd>Atalaia, Garimpo, Caderneta and VARHub test that a backup can be restored, instead of trusting that it exists.</dd></div>
+          <div><dt>Decisions on record</dt><dd>Seven keep a log of why things are the way they are. One entry explains why my team <a href="https://github.com/SenatoreTeam/SlicePizza/blob/main/docs/adr/0016-server-monitoring.md" rel="noopener">deleted its own monitoring stack</a>.</dd></div>
+          <div><dt>Documentation in two languages</dt><dd>Ten are documented in English and Brazilian Portuguese.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="wrap section split" id="experience">
+      <h2>Experience and education</h2>
+      <div>
+        <ol class="stops">
+          <li class="now">
+            <p class="when">Dec 2026 – Present</p>
+            <h3>Maintainer, OMEN Space</h3>
+            <p class="org">Open-source project, volunteer, remote</p>
+            <ul>
+              <li>Invited to the maintainer team of a Linux control centre for HP OMEN and VICTUS laptops, written in Rust, after 29 merged pull requests. The count is now {{omen_prs}}.</li>
+              <li>Designed and built its network tools and Security tab, planned in public issues and delivered in stages. <a href="projects/omen-space/">What I did, one by one</a></li>
+            </ul>
+          </li>
+          <li>
+            <p class="when">Jan 2023 – Jan 2025</p>
+            <h3>Software QA &amp; DevOps Collaborator</h3>
+            <p class="org">Centre for Virtual Reality Innovation (VARLab), contract, part-time, Waterloo, ON (remote)</p>
+            <ul>
+              <li>Validated deployments across environments with automated integration tests and health checks, using what I knew from SOC work to diagnose problems quickly.</li>
+              <li>Set up isolated test environments with scripts, so dev and staging could be rebuilt the same way each time, and automated the test data.</li>
+              <li>Kept changes traceable with branching and commit rules that prepared the ground for CI/CD, and reviewed code with security in mind.</li>
+              <li>Built a knowledge base of incidents and root causes, and tried LLM summaries to sort failures and shorten the time to fix them.</li>
+            </ul>
+          </li>
+          <li>
+            <p class="when">Jan 2023 – Aug 2025</p>
+            <h3>Ontario College Diploma, Computer Programming</h3>
+            <p class="org">Conestoga College, Waterloo, ON</p>
+            <ul>
+              <li>Object-oriented analysis and design, agile methods, and business and web applications in Java, C# and open-source tools.</li>
+              <li>Capstone: <a href="projects/varhub/">VARHub</a>, an AR and VR project showcase built for VARLab. Other work included a network diagnostic web app.</li>
+            </ul>
+          </li>
+        </ol>
+        <h3 class="sub">Before that</h3>
+        <dl class="rows earlier">
+          <div><dt>Research &amp; Project Assistant, internship<span>Dec 2021 – Dec 2022</span></dt><dd>CEBRI, Brazilian Center for International Relations. Managed complex datasets for international research projects and automated parts of the data work.</dd></div>
+          <div><dt>Digital Strategy &amp; Data Specialist, freelance<span>Jan 2020 – Dec 2021</span></dt><dd>Estímulo Escolar, São Paulo. Analysed engagement and conversion data, ran marketing automation and was the technical contact on web projects.</dd></div>
+          <div><dt>Marketing &amp; Business Development Consultant, freelance<span>Oct 2019 – Jan 2020</span></dt><dd>Career Contacts, Vancouver, BC. Web specialist and digital designer.</dd></div>
+          <div><dt>Marketing &amp; Business Development Coordinator<span>May 2019 – Oct 2019</span></dt><dd>CityQuest Entertainment &amp; Education, Vancouver, BC. Coordinated logistics, budgets and people, and kept technical and non-technical teams on schedule.</dd></div>
+        </dl>
+        <h3 class="sub">Certifications</h3>
+        <dl class="rows earlier">
+          <div><dt>Cybersecurity in Energy<span>Ontario Tech Talent, Jun – Aug 2024</span></dt><dd>Three certificates: Vulnerability Assessment, Incident Reporting and Response, and Security Gap Assessment.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="wrap section split" id="skills">
+      <h2>Skills</h2>
+      <div>
+        <p class="intro">Everything in this first list is in use in the projects above.</p>
+        <dl class="rows">
+          <div><dt>Cloud and infrastructure as code</dt><dd>AWS (VPC, EKS, IAM, KMS, S3, CloudWatch), Azure (VNet, NSG, Private Link, Policy, Entra ID), Terraform, GitHub OIDC</dd></div>
+          <div><dt>Containers and platform</dt><dd>Kubernetes, Helm, ArgoCD, Docker, Docker Compose, Caddy</dd></div>
+          <div><dt>CI/CD and security</dt><dd>GitHub Actions, Checkov, TFLint, Trivy, CodeQL, Gitleaks, Dependabot</dd></div>
+          <div><dt>Observability</dt><dd>Prometheus, Grafana, structured logs</dd></div>
+          <div><dt>Development</dt><dd>Python, TypeScript, Go, Rust, C/C++ (ESP32), Bash, SQL, FastAPI, Node.js, Express, React, Svelte, Three.js</dd></div>
+          <div><dt>Data and messaging</dt><dd>PostgreSQL, SQLite, Redis, RabbitMQ, MQTT</dd></div>
+          <div><dt>Linux and networking</dt><dd>systemd, D-Bus, nftables, traffic shaping, PipeWire, GTK 4</dd></div>
+          <div><dt>Testing and documentation</dt><dd>pytest, Vitest, Playwright, Docusaurus</dd></div>
+        </dl>
+        <h3 class="sub">From work and study</h3>
+        <p class="intro">Used on the job or in my studies, not in my public repositories.</p>
+        <p>AWS (EC2, CloudTrail), CloudFormation, GitLab CI, Jenkins, SonarQube, Snyk, ELK Stack, Datadog, log anomaly detection in Python, OpenAI API, AWS Bedrock, LangChain, prompt engineering, Java, C#</p>
+      </div>
+    </section>
+
+    <section class="wrap section split" id="contact">
+      <h2>Contact</h2>
+      <div>
+        <p class="big">I'm available for remote contract and full-time work with teams in the US, Canada and Europe.</p>
+        <p class="intro">I can help with AWS and Azure infrastructure, Terraform, Kubernetes, observability, and CI/CD with security checks built in. I work in US time zones, in English or Portuguese.</p>
+        <p class="actions">
+          <a class="btn primary" href="mailto:ettorecs@gmail.com?subject=Cloud%2FDevOps%20work">Email ettorecs@gmail.com</a>
+          <a class="btn" href="https://www.linkedin.com/in/ettoresenatore/" rel="noopener">Message me on LinkedIn</a>
+        </p>
+      </div>
+    </section>

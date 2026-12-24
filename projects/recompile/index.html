@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<!-- Built by _src/build.py. Edit the files in _src/, not this one. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>RECOMPILE · Ettore Senatore</title>
+  <meta name="description" content="A browser game where you are an AI on the run inside a cleaning robot. The rules run apart from the 3D view, so they can be tested without a screen.">
+  <link rel="canonical" href="https://ettorecsenatore.github.io/Portifolio/projects/recompile/">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f1419" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ettore Senatore">
+  <meta property="og:title" content="RECOMPILE · Ettore Senatore">
+  <meta property="og:description" content="A browser game where you are an AI on the run inside a cleaning robot. The rules run apart from the 3D view, so they can be tested without a screen.">
+  <meta property="og:url" content="https://ettorecsenatore.github.io/Portifolio/projects/recompile/">
+  <meta property="og:image" content="https://ettorecsenatore.github.io/Portifolio/assets/social/home.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Ettore Senatore, cloud and DevOps engineer: a map of his projects on four coloured lines.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../../assets/fonts/instrument-sans-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/instrument-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../css/style.css">
+  <script src="../../js/theme.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site">
+    <div class="wrap">
+      <a class="brand" href="../../">
+        <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path class="t1" d="M2 8H9L16 16"/><path class="t2" d="M2 24H9L16 16"/><path class="t3" d="M30 8H23L16 16"/><path class="t4" d="M30 24H23L16 16"/><circle cx="16" cy="16" r="5.5"/></svg>
+        <span>Ettore Senatore</span>
+      </a>
+      <nav aria-label="Main">
+        <ul id="menu">
+          <li><a href="../../#projects" aria-current="true">Projects</a></li>
+          <li><a href="../../#experience">Experience</a></li>
+          <li><a href="../../#skills">Skills</a></li>
+          <li><a href="../../#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <button id="theme" class="theme" type="button" aria-label="Switch between light and dark">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="project">
+      <header class="wrap project-head">
+        <div>
+          <p class="crumb"><a href="../../#projects">All projects</a></p>
+          <h1>RECOMPILE</h1>
+          <p class="lead">You are an experimental AI that escaped deletion by hiding in a cleaning robot. The people who built you want you switched off.</p>
+          <p class="actions">
+            <a class="btn primary" href="https://ettorecsenatore.github.io/recompile/play/" rel="noopener">Play</a>
+            <a class="btn" href="https://github.com/EttoreCSenatore/recompile" rel="noopener">Source</a>
+            <a class="btn" href="https://ettorecsenatore.github.io/recompile/" rel="noopener">Documentation</a>
+          </p>
+        </div>
+        <dl class="facts">
+          <div><dt>Role</dt><dd>Author</dd></div>
+          <div><dt>Status</dt><dd>Playable prototype</dd></div>
+          <div><dt>Built with</dt><dd>TypeScript, Three.js, Vite, Playwright</dd></div>
+          <div><dt>Licence</dt><dd>Apache-2.0</dd></div>
+        </dl>
+      </header>
+      <figure class="wrap picture">
+        <img src="../../assets/projects/recompile-large.webp" width="1280" height="800" alt="The robot hides from a patrolling guard in a green-lit laboratory." fetchpriority="high"><figcaption>The first sector of the current prototype.</figcaption>
+      </figure>
+      <div class="wrap story">
+<section>
+  <h2>The game</h2>
+  <div>
+    <p>Sneak past guards, collect data and scrap, and compile yourself into stronger bodies. The prototype covers the escape from the lab, a siege and the first level of the city's sewers, in the browser with a keyboard or a gamepad.</p>
+  </div>
+</section>
+<section>
+  <h2>How it's built</h2>
+  <div>
+    <p>The rules of the game run apart from the 3D view, so guards, sight lines and combat are tested without drawing anything. Each run comes from a seed, so the same run can be played again. In CI, Playwright opens the real build and plays for a moment.</p>
+  </div>
+</section>
+<section>
+  <h2>Designed before coded</h2>
+  <div>
+    <p>The full game design is published in English and Portuguese: story, enemies, progression and roadmap.</p>
+  </div>
+</section>
+      </div>
+      <nav class="wrap lines-nav" aria-label="Projects on the same lines">
+        <h2><span class="ln l3" aria-hidden="true">3</span> Web apps &amp; games</h2>
+        <ol class="strip s3"><li><a href="../../projects/slicepizza/">SlicePizza</a></li><li><a href="../../projects/caderneta/">Caderneta</a></li><li><a href="../../projects/sentinela-fogo/">Sentinela do Fogo</a></li><li class="here"><span aria-current="page">RECOMPILE</span></li><li><a href="../../projects/varhub/">VARHub</a></li><li><a href="../../projects/garimpo/">Garimpo</a></li><li><a href="../../projects/confere/">Confere</a></li></ol>
+      </nav>
+    </article>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p>© <span id="year">2026</span> Ettore Ciambra Senatore, São Paulo, Brazil</p>
+      <p><a href="https://github.com/EttoreCSenatore/Portifolio" rel="noopener">Source of this site</a></p>
+    </div>
+  </footer>
+  <script src="../../js/main.js" defer></script>
+</body>
+</html>

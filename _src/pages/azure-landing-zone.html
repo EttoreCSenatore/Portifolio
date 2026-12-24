@@ -1,0 +1,30 @@
+<section>
+  <h2>What it builds</h2>
+  <div>
+    <ul>
+      <li>A hub network that holds the shared private endpoints and DNS, and one spoke for each workload. Spokes connect only to the hub.</li>
+      <li>One security group per subnet, with explicit rules that deny inbound traffic and direct internet access. The logs go to Log Analytics.</li>
+      <li>A storage account with public access turned off, reachable only through a private endpoint.</li>
+      <li>Azure Policy for the allowed regions and the required tags.</li>
+    </ul>
+  </div>
+</section>
+<section>
+  <h2>How it deploys</h2>
+  <div>
+    <p>GitHub Actions signs in to Azure with OIDC, so the repository holds no Azure secret. Pull requests plan with a read-only identity. Applying needs approval in the production environment, and a weekly job reports anything that drifted.</p>
+    <p>Terraform's state lives in Azure Storage with account keys disabled, versioning, soft delete, copies in other zones and regions, and a delete lock.</p>
+  </div>
+</section>
+<section>
+  <h2>How it's tested</h2>
+  <div>
+    <p>18 <code>terraform test</code> runs on a mocked provider, plus TFLint, Checkov and Gitleaks. The same checks run on a laptop that only has Docker.</p>
+  </div>
+</section>
+<section>
+  <h2>What's next</h2>
+  <div>
+    <p>The code is tested in CI but hasn't been applied to a live subscription yet. Doing that and publishing the evidence is the <a href="https://ettorecsenatore.github.io/azure-landing-zone/docs/project/roadmap" rel="noopener">next item on the roadmap</a>.</p>
+  </div>
+</section>

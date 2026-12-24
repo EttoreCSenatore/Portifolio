@@ -1,37 +1,51 @@
 <!DOCTYPE html>
+<!-- Built by _src/build.py. Edit the files in _src/, not this one. -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>Ettore Senatore · Cloud &amp; DevOps Engineer</title>
-  <meta name="description" content="Portfolio of Ettore Ciambra Senatore, Cloud/DevOps engineer and cybersecurity analyst focused on AWS, Infrastructure as Code and AI in DevSecOps and AIOps.">
-  <meta name="theme-color" content="#0e1116">
-  <meta property="og:title" content="Ettore Senatore · Cloud &amp; DevOps Engineer">
-  <meta property="og:description" content="Cloud/DevOps engineer building secure, automated AWS environments and integrating AI into DevSecOps.">
+  <title>Ettore Senatore, cloud and DevOps engineer</title>
+  <meta name="description" content="Cloud and DevOps engineer in São Paulo, open to remote work. Twelve public projects in AWS, Azure, Terraform, Kubernetes, network security and Linux, with their source.">
+  <link rel="canonical" href="https://ettorecsenatore.github.io/Portifolio/">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f1419" media="(prefers-color-scheme: dark)">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="assets/images/photo.jpg">
+  <meta property="og:site_name" content="Ettore Senatore">
+  <meta property="og:title" content="Ettore Senatore, cloud and DevOps engineer">
+  <meta property="og:description" content="Cloud and DevOps engineer in São Paulo, open to remote work. Twelve public projects in AWS, Azure, Terraform, Kubernetes, network security and Linux, with their source.">
+  <meta property="og:url" content="https://ettorecsenatore.github.io/Portifolio/">
+  <meta property="og:image" content="https://ettorecsenatore.github.io/Portifolio/assets/social/home.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Ettore Senatore, cloud and DevOps engineer: a map of his projects on four coloured lines.">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/instrument-sans-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/instrument-sans-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
   <script src="js/theme.js"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Ettore Ciambra Senatore", "url": "https://ettorecsenatore.github.io/Portifolio/", "image": "https://ettorecsenatore.github.io/Portifolio/assets/images/photo.jpg", "jobTitle": "Cloud and DevOps engineer", "address": {"@type": "PostalAddress", "addressLocality": "São Paulo", "addressCountry": "BR"}, "knowsLanguage": ["en", "pt-BR"], "alumniOf": {"@type": "CollegeOrUniversity", "name": "Conestoga College"}, "sameAs": ["https://github.com/EttoreCSenatore", "https://www.linkedin.com/in/ettoresenatore/"]}</script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-
-  <header class="nav">
-    <div class="wrap nav-inner">
-      <a class="brand" href="#top" aria-label="Ettore Senatore, home">ES<span>.</span></a>
-      <nav aria-label="Primary">
+  <header class="site">
+    <div class="wrap">
+      <a class="brand" href="./">
+        <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path class="t1" d="M2 8H9L16 16"/><path class="t2" d="M2 24H9L16 16"/><path class="t3" d="M30 8H23L16 16"/><path class="t4" d="M30 24H23L16 16"/><circle cx="16" cy="16" r="5.5"/></svg>
+        <span>Ettore Senatore</span>
+      </a>
+      <nav aria-label="Main">
         <ul id="menu">
-          <li><a href="#about">About</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#experience">Experience</a></li>
-          <li><a href="#contact">Contact</a></li>
+          <li><a href="./#projects">Projects</a></li>
+          <li><a href="./#experience">Experience</a></li>
+          <li><a href="./#skills">Skills</a></li>
+          <li><a href="./#contact">Contact</a></li>
         </ul>
       </nav>
-      <button id="theme" class="icon-btn" type="button" aria-label="Toggle light and dark theme">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <button id="theme" class="theme" type="button" aria-label="Switch between light and dark">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z"/></svg>
       </button>
     </div>
   </header>
@@ -39,403 +53,276 @@
   <main id="main">
     <section class="hero wrap" id="top">
       <div class="hero-text">
-        <p class="eyebrow">Cloud/DevOps Engineer · Cybersecurity Analyst · São Paulo, Brazil</p>
-        <h1>Secure, automated cloud, with <em>AI in the pipeline</em>.</h1>
-        <p class="lead">I'm Ettore Ciambra Senatore. I focus on AWS, Infrastructure as Code and DevSecOps, and on using AI to cut manual toil and incident response time. I also build full stack tools in Python, TypeScript, Java and Rust.</p>
-        <div class="cta">
+        <h1>Secure cloud infrastructure, built in the open</h1>
+        <p class="lead">I'm a cloud and DevOps engineer with a background in SOC analysis and QA. I work with AWS, Azure, Terraform and Kubernetes, and I use AI to take manual work out of delivery and incident response. Every project here is public, so you can check the code behind each claim.</p>
+        <p class="actions">
           <a class="btn primary" href="#contact">Hire me</a>
-          <a class="btn" href="#projects">See my projects</a>
-          <a class="btn" href="https://github.com/EttoreCSenatore" rel="noopener">GitHub</a>
-          <a class="btn" href="https://www.linkedin.com/in/ettoresenatore/" rel="noopener">LinkedIn</a>
-        </div>
+          <a class="btn" href="#projects">See the projects</a>
+          <a class="plain" href="https://github.com/EttoreCSenatore" rel="noopener">GitHub</a>
+          <a class="plain" href="https://www.linkedin.com/in/ettoresenatore/" rel="noopener">LinkedIn</a>
+        </p>
       </div>
-      <img class="portrait" src="assets/images/photo.jpg" width="450" height="600" alt="Portrait of Ettore Ciambra Senatore" fetchpriority="high">
+      <figure class="portrait">
+        <img src="assets/images/portrait-640.webp" srcset="assets/images/portrait-320.webp 320w, assets/images/portrait-640.webp 640w" sizes="(max-width: 800px) 76px, 264px" width="640" height="800" alt="Portrait of Ettore Ciambra Senatore" fetchpriority="high">
+        <figcaption><strong>Ettore Ciambra Senatore</strong> São Paulo, Brazil. Open to remote contract and full-time work.</figcaption>
+      </figure>
     </section>
 
-    <section class="wrap section" id="about">
-      <h2 class="section-title"><span>01</span> About</h2>
-      <div class="about-grid">
-        <div class="prose">
-          <p>I'm a Cloud/DevOps engineer with a focus on DevSecOps and AIOps. I'm passionate about bringing AI into the software delivery lifecycle to build scalable, secure AWS environments where automation and machine learning remove manual toil and speed up deployments.</p>
-          <p>My background in SOC threat analysis and QA lets me bridge security operations and cloud infrastructure. I "shift left" by building security checks and AI-driven observability directly into the CI/CD pipeline, so vulnerabilities and system anomalies are caught before they reach the business.</p>
-          <p>I completed a Computer Programming diploma at Conestoga College in Waterloo, Canada, and I'm based in São Paulo, Brazil. I also build open-source projects, such as a wildfire early-warning system for Brazil.</p>
-        </div>
-        <div class="skills" aria-label="Skills">
-          <div><h3>Development</h3><ul class="chips"><li>Python</li><li>TypeScript</li><li>Go</li><li>Rust</li><li>C/C++ (ESP32)</li><li>Bash</li><li>SQL</li><li>FastAPI</li><li>Node.js, Express</li><li>React</li><li>Svelte</li><li>Three.js</li></ul></div>
-          <div><h3>Data &amp; messaging</h3><ul class="chips"><li>PostgreSQL</li><li>SQLite</li><li>RabbitMQ</li><li>MQTT</li></ul></div>
-          <div><h3>Cloud &amp; IaC</h3><ul class="chips"><li>AWS (VPC, EKS, IAM, KMS, S3, CloudWatch)</li><li>Azure (VNet, NSG, Private Link, Policy, Entra ID)</li><li>Terraform</li><li>GitHub OIDC to AWS and Azure</li></ul></div>
-          <div><h3>Containers &amp; platform</h3><ul class="chips"><li>Kubernetes (EKS)</li><li>Helm</li><li>ArgoCD</li><li>Docker</li><li>Docker Compose</li><li>Linux, systemd</li><li>Caddy</li></ul></div>
-          <div><h3>CI/CD &amp; DevSecOps</h3><ul class="chips"><li>GitHub Actions</li><li>Checkov</li><li>TFLint</li><li>Trivy</li><li>CodeQL</li><li>Gitleaks</li><li>Dependabot</li></ul></div>
-          <div><h3>Observability</h3><ul class="chips"><li>Prometheus</li><li>Grafana</li><li>Loki</li></ul></div>
-          <div><h3>Testing &amp; docs</h3><ul class="chips"><li>pytest</li><li>Vitest</li><li>Playwright</li><li>Docusaurus (bilingual)</li></ul></div>
-          <div class="exp"><h3>Work &amp; study experience</h3><p class="note">Used on the job or in my studies, not in my public repositories.</p><ul class="chips"><li>AWS (EC2, CloudTrail)</li><li>CloudFormation</li><li>GitLab CI</li><li>Jenkins</li><li>SonarQube</li><li>Snyk</li><li>ELK Stack</li><li>Datadog</li><li>Python log anomaly detection</li><li>OpenAI API</li><li>AWS Bedrock</li><li>LangChain</li><li>Prompt engineering</li><li>Java</li><li>C#</li></ul></div>
-        </div>
+    <section class="wrap section projects" id="projects">
+      <div class="section-head">
+        <h2>Twelve projects on four lines</h2>
+        <p>Each line is a kind of work, and some projects sit on two. Pick a line to see only its stops.</p>
       </div>
-    </section>
-
-    <section class="wrap section" id="projects">
-      <h2 class="section-title"><span>02</span> Projects</h2>
-      <div class="cards">
-
-        <article class="card featured clickable">
-          <div class="card-head">
-            <h3><a class="stretch" href="omen-space.html">OMEN Space</a></h3>
-            <span class="tag">Maintainer · Open source</span>
-          </div>
-          <p>I'm a maintainer of OMEN Space, an open-source fan, thermal, battery, lighting and network command centre for HP OMEN and VICTUS laptops on Linux (about 290 stars). I started as a user reporting bugs, and was invited onto the maintainer team after 29 merged pull requests, most found and tested on my own OMEN laptop.</p>
-          <ul class="bullets">
-            <li>Designed and built the network tools (latency monitor, bufferbloat reduction with CAKE, game priority, per-app limits, Dual Force) and the Security tab (protection status, polkit authorization, privacy controls, USB and network alerts)</li>
-            <li>Added automatic game profiles with Feral GameMode, settings backup and battery time estimates</li>
-            <li>Fixed fan, power, keyboard-lighting and update problems, many found on my own laptop</li>
-          </ul>
-          <ul class="chips"><li>Rust</li><li>Bash</li><li>Linux</li><li>Networking (CAKE, nftables)</li><li>Hardware testing</li></ul>
-          <div class="links">
-            <a class="more" href="omen-space.html">Read the details</a>
-            <a href="https://github.com/omenspace/omen-space/pulls?q=is%3Apr+author%3AEttoreCSenatore+is%3Amerged" rel="noopener">Merged pull requests</a>
-            <a href="https://github.com/omenspace/omen-space" rel="noopener">Project</a>
-          </div>
-        </article>
-
-        <article class="card featured">
-          <div class="card-head">
-            <h3>AWS EKS Platform</h3>
-            <span class="tag">Cloud · DevSecOps</span>
-          </div>
-          <p>A production-style Kubernetes platform on AWS, built end to end with Terraform. Pull requests are linted, security-scanned and planned automatically; applies run only after reviewer approval, using GitHub OIDC instead of stored AWS keys. Inside the cluster, ArgoCD keeps every workload in sync with Git.</p>
-          <ul class="bullets">
-            <li>3-AZ VPC and EKS with Spot node group, KMS-encrypted secrets, IMDSv2, audit logs</li>
-            <li>GitHub Actions: TFLint, Checkov (SARIF to Security tab), Gitleaks, plan comments on PRs, SHA-pinned actions</li>
-            <li>ArgoCD app-of-apps: Prometheus/Grafana, restricted Pod Security, default-deny NetworkPolicies, autoscaling sample app</li>
-          </ul>
-          <ul class="chips"><li>AWS</li><li>Terraform</li><li>EKS</li><li>ArgoCD</li><li>GitHub Actions</li><li>Prometheus</li></ul>
-          <div class="links">
-            <a href="https://github.com/EttoreCSenatore/aws-eks-platform" rel="noopener">Source</a>
-          </div>
-        </article>
-
-        <article class="card featured">
-          <div class="card-head">
-            <h3>Azure Landing Zone</h3>
-            <span class="tag">Cloud · DevSecOps</span>
-          </div>
-          <p>A small, secure-by-default Azure foundation in Terraform: hub-and-spoke networks, deny-by-default NSGs, a storage account reachable only through a private endpoint, and Terraform state in Azure Storage. GitHub Actions deploys it through OIDC, so no Azure secret is stored anywhere.</p>
-          <ul class="bullets">
-            <li>Hub with shared private endpoints and Private Link DNS linked to every spoke; spokes peered only to the hub; no implicit internet egress; Azure Policy for allowed regions and required tags</li>
-            <li>Two managed identities with federated credentials: pull requests plan with a read-only identity, and only the approved production environment can apply; a weekly job flags drift</li>
-            <li>Remote state with Entra ID only (account keys disabled), versioning, soft delete, zone and geo redundancy and a delete lock</li>
-            <li>Reusable modules with 18 <code>terraform test</code> runs on a mocked provider; TFLint, Checkov and Gitleaks in CI and locally through Docker; bilingual Docusaurus docs (English and Português) with a decision log</li>
-          </ul>
-          <ul class="chips"><li>Azure</li><li>Terraform</li><li>Private Link</li><li>Entra ID</li><li>GitHub Actions</li><li>Checkov</li></ul>
-          <div class="links">
-            <a href="https://github.com/EttoreCSenatore/azure-landing-zone" rel="noopener">Source</a>
-            <a href="https://ettorecsenatore.github.io/azure-landing-zone/" rel="noopener">Documentation</a>
-          </div>
-        </article>
-
-        <article class="card featured">
-          <div class="card-head">
-            <h3>Sentinela do Fogo</h3>
-            <span class="tag">Open source</span>
-          </div>
-          <p>Wildfire early-warning for Brazil. Combines INPE satellite hotspots, the FMA+ fire-danger index computed from Open-Meteo weather, and optional ESP32 sensor nodes, then routes alerts to landowners, fire brigades and Defesa Civil over Telegram, WhatsApp, SMS or webhooks.</p>
-          <ul class="bullets">
-            <li>FastAPI backend with MQTT ingest, risk engine and SSE live updates</li>
-            <li>React + Leaflet dashboard, PlatformIO firmware, Docker Compose stack</li>
-            <li>Bilingual Docusaurus docs (English and Português), CI on every push</li>
-          </ul>
-          <ul class="chips"><li>Python</li><li>FastAPI</li><li>React</li><li>MQTT</li><li>ESP32</li><li>Docker</li></ul>
-          <div class="links">
-            <a href="https://github.com/EttoreCSenatore/sentinela-fogo" rel="noopener">Source</a>
-            <a href="https://ettorecsenatore.github.io/sentinela-fogo/" rel="noopener">Documentation</a>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="card-head">
-            <h3>Confere</h3>
-            <span class="tag">Security · Open source</span>
-          </div>
-          <p>Check before you pay. A web app, API and command-line tool that cross-reference public Brazilian data from BrasilAPI (company CNPJ, banks, Pix participants) and show explained warning signs, without storing what you look up. Built privacy-first, with LGPD (Brazil's data protection law) in mind from the first commit.</p>
-          <ul class="bullets">
-            <li>Explainable risk rules: every sign shows the rule and weight behind it; a hint, never a verdict, and it does not verify the Pix key holder</li>
-            <li>Privacy by design, enforced by tests: no accounts or history, and no IPs or identifiers in logs; sole proprietors and MEI have their name and address omitted</li>
-            <li>Open-data explorer with CSV export that works from a weekly local copy of the public lists, so it does not depend on BrasilAPI for them</li>
-            <li>Non-root read-only Docker + Caddy deployment, strict CSP, Trivy, gitleaks and SBOMs in CI, a smoke test that checks the logs; AI-assisted LGPD review (not legal advice)</li>
-            <li>FastAPI + React + Typer CLI with 160+ automated tests; bilingual Docusaurus docs (English and Português), AGPL-3.0</li>
-          </ul>
-          <ul class="chips"><li>FastAPI</li><li>React</li><li>Typer</li><li>Docker</li><li>Caddy</li><li>LGPD</li><li>GitHub Actions</li></ul>
-          <div class="links">
-            <a href="https://github.com/EttoreCSenatore/confere" rel="noopener">Source</a>
-            <a href="https://ettorecsenatore.github.io/confere/" rel="noopener">Documentation</a>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="card-head">
-            <h3>VARHub</h3>
-            <span class="tag">Capstone · Open source</span>
-          </div>
-          <p>My Conestoga College capstone, rebuilt as an open-source concept for publishing VR and AR projects for companies and schools. A visitor scans a QR code and explores a 3D model in augmented reality or a 360° video right in the phone browser, then leaves feedback with no account. Staff get a dashboard with metrics and printable QR codes. Built originally for VARLab; name, logo and content are configurable.</p>
-          <ul class="bullets">
-            <li>React 19 PWA, phone-first: about 300 KB of initial JavaScript, offline cache, AR through model-viewer (Android and iOS) and a Three.js 360° viewer</li>
-            <li>Express + PostgreSQL API with visitor and admin roles, rate-limited anonymous feedback and an analytics summary</li>
-            <li>Security-reviewed: JWT with roles checked in the database, parameterized SQL, Helmet, rate limits, http(s)-only URLs, dependency audit in CI</li>
-            <li>Released as v2.1: Docker images on GHCR, a production Compose stack with Caddy, backups with a tested restore and release notes in the app</li>
-            <li>Integration tests against real PostgreSQL, CI on both repos, bilingual Docusaurus docs (English and Português), AGPL-3.0</li>
-          </ul>
-          <ul class="chips"><li>React</li><li>model-viewer</li><li>Three.js</li><li>Express</li><li>PostgreSQL</li><li>GitHub Actions</li></ul>
-          <div class="links">
-            <a href="https://github.com/EttoreCSenatore/varhub-client" rel="noopener">Client</a>
-            <a href="https://github.com/EttoreCSenatore/varhub-server" rel="noopener">Server</a>
-            <a href="https://ettorecsenatore.github.io/varhub-client/" rel="noopener">Documentation</a>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="card-head">
-            <h3>SlicePizza</h3>
-            <span class="tag">DevOps lab</span>
-          </div>
-          <p>A hands-on DevOps learning project, built with a small team: an online ordering system for a fictional pizzeria that grows in phases, each one forcing a new technology to be learned by feeling the problem first.</p>
-          <ul class="bullets">
-            <li>Shipped: FastAPI orders API on PostgreSQL, menu site and Caddy on one domain, kitchen board behind a login</li>
-            <li>Order events through RabbitMQ (outbox) to a Telegram notification worker; container images built in CI</li>
-            <li>Observability shipped: Prometheus and Grafana with a provisioned dashboard, Loki and Alloy for container logs, Grafana alerts to Telegram; each choice recorded as an ADR</li>
-            <li>Resilience and hardening shipped (v1.4.0): backups and recovery, menu caching and capacity notes for a busy Friday, order rate limit, non-root containers, Trivy and Gitleaks in CI; all eight first phases are done</li>
-            <li>Now in phases 9 to 12 (v1.7.0): LGPD privacy (data map, retention, export and erase on request, self-hosted fonts), a kitchen login checked by the API with lockout, supply-chain pins and a test-coverage gate</li>
-          </ul>
-          <ul class="chips"><li>FastAPI</li><li>PostgreSQL</li><li>Docker</li><li>Caddy</li><li>RabbitMQ</li><li>Prometheus</li><li>Grafana</li><li>Loki</li><li>GitHub Actions</li></ul>
-          <div class="links">
-            <a href="https://github.com/SenatoreTeam/SlicePizza" rel="noopener">Source</a>
-            <a href="https://slicepizza-docs.senatore.tech/" rel="noopener">Documentation</a>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="card-head">
-            <h3>Garimpo</h3>
-            <span class="tag">Data engineering</span>
-          </div>
-          <p>A rate-limited catalog scraper, REST API and conversational product search for a Brazilian sports store (Tivolli Sports), with near-real-time freshness, a React chat front end and structured JSON event logs ready for any log collector. <em>Garimpar</em> is Portuguese for hunting down a good find.</p>
-          <ul class="bullets">
-            <li>Sitemap discovery, paginated crawl, scheduled full and incremental refresh</li>
-            <li>Full-text search with SQLite FTS5 and BM25 ranking: accent-insensitive, any word order</li>
-            <li>Released as v0.6: Explore and Deals tabs (lowest recorded price from its own history) and no-account price-drop and back-in-stock alerts by ntfy or allow-listed webhooks</li>
-            <li>Runs unattended: schema migrations, disappeared-product detection, backups, heartbeats, Prometheus metrics and freshness checks; cursor-paginated FastAPI, SQLite (WAL), mocked-HTTP tests</li>
-            <li>Security-reviewed: SSRF-safe image proxy, rate limits, spoof-proof client IPs, pinned supply chain, CodeQL and CI on every PR, plus a weekly live canary that flags store markup changes</li>
-          </ul>
-          <ul class="chips"><li>Python</li><li>FastAPI</li><li>SQLite FTS5</li><li>APScheduler</li><li>React</li></ul>
-          <div class="links">
-            <a href="https://github.com/EttoreCSenatore/garimpo" rel="noopener">Source</a>
-            <a href="https://ettorecsenatore.github.io/garimpo/" rel="noopener">Documentation</a>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="card-head">
-            <h3>RECOMPILE</h3>
-            <span class="tag">Game dev</span>
-          </div>
-          <p>A top-down action roguelike for the web. You are ECHO-7, an experimental AI that escapes deletion inside a cleaning robot and is hunted by humanity. Scavenge data and scrap, install modules and recompile yourself into stronger versions, with a story that turns as dark as your choices.</p>
-          <ul class="bullets">
-            <li>Playable in the browser: escape as DUSTMITE, survive the Compile siege, then fight through the Undercity as SCRAPPER; modules, a Workbench and porting between bodies, XP and levels with subroutine cards, hunter drones, dash and hit-stop combat</li>
-            <li>TypeScript + Three.js (3D angled view with animated characters) + Vite, a simulation kept separate from rendering, Vitest and a Playwright smoke test in CI</li>
-            <li>Full game design document as a bilingual Docusaurus site (English and Português)</li>
-          </ul>
-          <ul class="chips"><li>TypeScript</li><li>Three.js</li><li>Vite</li><li>Vitest</li><li>Playwright</li><li>Docusaurus</li></ul>
-          <div class="links">
-            <a href="https://github.com/EttoreCSenatore/recompile" rel="noopener">Source</a>
-            <a href="https://ettorecsenatore.github.io/recompile/play/" rel="noopener">Play</a>
-            <a href="https://ettorecsenatore.github.io/recompile/" rel="noopener">Documentation</a>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="card-head">
-            <h3>Caderneta</h3>
-            <span class="tag">Full stack · EdTech</span>
-          </div>
-          <p>A lightweight school platform for schools, teachers, families and students: grades with automatic averages, attendance, announcements and messages, a school calendar, exam printing and student history across years, usable in the browser or as an installable offline-capable app.</p>
-          <ul class="bullets">
-            <li>Released as v0.10: milestones M1 to M7 done: login with two-factor authentication, grades and attendance, notifications and web push, calendar, encrypted exam files with a print queue, PWA</li>
-            <li>Built for minors' and health data: per-school row-level security in PostgreSQL, encrypted health records, data-subject rights and an LGPD compliance package</li>
-            <li>Ready to operate: operations warnings for backups, restores, disk and memory, migration round-trip tests, a pinned supply chain and a 93% API test-coverage gate in CI</li>
-            <li>FastAPI with Alembic migrations, tests against a real PostgreSQL, React PWA, production image scanning; bilingual docs (Português and English); AGPL-3.0</li>
-          </ul>
-          <ul class="chips"><li>Python</li><li>FastAPI</li><li>PostgreSQL</li><li>React</li><li>TypeScript</li><li>Docusaurus</li></ul>
-          <div class="links">
-            <a href="https://github.com/EttoreCSenatore/caderneta" rel="noopener">Source</a>
-            <a href="https://ettorecsenatore.github.io/caderneta/" rel="noopener">Documentation</a>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="card-head">
-            <h3>Atalaia</h3>
-            <span class="tag">Security · Open source</span>
-          </div>
-          <p>An open-source, self-hosted network watchtower, in the spirit of Fing: discover the devices on your network, keep their history, get alerts and run defensive security checks. A single Go binary on the LAN that serves its own web app. <em>Atalaia</em> is Portuguese for watchtower.</p>
-          <ul class="bullets">
-            <li>Released as v0.8: device discovery and history, a Svelte web app with login that installs as an app (PWA), alerts through ntfy, Telegram, webhook and e-mail, Docker image and .deb/.rpm packages for amd64, arm64 and armv7, upgrade-tested on Debian and Fedora before every release</li>
-            <li>Identifies devices by mDNS, SSDP/UPnP, NetBIOS and DHCP names, with a type guess (router, printer, TV, camera, phone...) and icons on the dashboard</li>
-            <li>Defensive checks without root: ARP-spoofing signs, rogue DHCP server detection, exposed-service and TLS audit, plus ping, DNS, traceroute, port scan, Wake-on-LAN and a speed test</li>
-            <li>Built to run unattended: daily backups with weekly restore tests, a backup before every database upgrade, a health endpoint, heartbeats and optional Prometheus metrics</li>
-            <li>Safe by design: scope locked to the host's own private networks, active actions opt-in, admin-only and logged, built-in HTTPS, hardened systemd unit; no exploitation tools and no telemetry on purpose</li>
-            <li>Supply chain pinned by commit SHA and image digest; releases with checksums, SBOM and provenance; gosec, staticcheck, govulncheck and Trivy in CI; bilingual docs (English and Português) with a manual, a decision log and a live demo; AGPL-3.0</li>
-          </ul>
-          <ul class="chips"><li>Go</li><li>Svelte</li><li>SQLite</li><li>Docker</li><li>systemd</li><li>Prometheus</li><li>Network security</li><li>GitHub Actions</li></ul>
-          <div class="links">
-            <a href="https://github.com/EttoreCSenatore/atalaia" rel="noopener">Source</a>
-            <a href="https://ettorecsenatore.github.io/atalaia/" rel="noopener">Documentation</a>
-            <a href="https://ettorecsenatore.github.io/atalaia/demo/" rel="noopener">Demo</a>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="card-head">
-            <h3>Sintonia</h3>
-            <span class="tag">Linux · Audio · Open source</span>
-          </div>
-          <p>A Linux app for the SteelSeries Arctis Nova 7 headset, which has no official Linux software: it does what SteelSeries GG and Sonar do on Windows, and a bit more. A user service talks to the headset over USB HID and builds the audio graph in PipeWire; a GTK 4 app, a tray icon and a CLI control it. <em>Sintonia</em> is Portuguese for tuning in.</p>
-          <ul class="bullets">
-            <li>Released as v0.7: Sonar-style Game, Chat, Media and Aux channels with per-app routing and the headset&#39;s ChatMix wheel, all headset settings (sidetone, mic, limiter, auto-off, on-device EQ) and battery notifications</li>
-            <li>10-band parametric EQ on every channel with a live curve, presets and AutoEq import; every change applies live without interrupting playback</li>
-            <li>Sintonia Mic with WebRTC noise reduction and its own EQ, virtual 7.1 surround with an HRTF, and a streamer mode that gives OBS its own mix</li>
-            <li>Efficient by design: processing is connected only while an app records it, which cut idle CPU from about 32% to 4% of one core</li>
-            <li>USB protocol reverse-engineered and documented; CI builds in a Fedora container with clippy, tests and cargo-deny; bilingual docs (Português and English); AGPL-3.0</li>
-          </ul>
-          <ul class="chips"><li>Rust</li><li>GTK 4</li><li>PipeWire</li><li>USB HID</li><li>DSP</li><li>Docusaurus</li><li>GitHub Actions</li></ul>
-          <div class="links">
-            <a href="https://github.com/EttoreCSenatore/sintonia" rel="noopener">Source</a>
-            <a href="https://ettorecsenatore.github.io/sintonia/" rel="noopener">Documentation</a>
-          </div>
-        </article>
-
-      </div>
-    </section>
-
-    <section class="wrap section" id="experience">
-      <h2 class="section-title"><span>03</span> Experience &amp; education</h2>
-      <ol class="timeline">
-        <li>
-          <div class="when">Dec 2026 – Present</div>
-          <div class="what">
-            <div>
-              <h3>Maintainer, OMEN Space</h3>
-              <p class="org">Open-source project · Volunteer · Remote</p>
-              <ul class="bullets">
-                <li>Invited onto the maintainer team of a Linux command centre for HP OMEN and VICTUS laptops (Rust), after 29 merged pull requests.</li>
-                <li>Designed and built its network tools and Security tab, planned in public issues and delivered in staged pull requests. <a href="omen-space.html">Details</a></li>
-              </ul>
-            </div>
+      <ul class="legend" id="legend" aria-label="Lines">
+        <li data-line="cloud"><span class="pick"><span class="ln l1">1</span> Cloud &amp; platform</span></li>
+        <li data-line="security"><span class="pick"><span class="ln l2">2</span> Security &amp; networks</span></li>
+        <li data-line="web"><span class="pick"><span class="ln l3">3</span> Web apps &amp; games</span></li>
+        <li data-line="linux"><span class="pick"><span class="ln l4">4</span> Linux &amp; systems</span></li>
+      </ul>
+      <p class="vh" id="shown" role="status"></p>
+      <svg class="map" id="map" viewBox="0 0 1120 362" aria-hidden="true" focusable="false">
+        <path class="track t1" data-line="cloud" pathLength="1" d="M14 64H498"/>
+        <path class="track t2" data-line="security" pathLength="1" d="M14 74H244Q256 74 256 86V252Q256 307 311 307H740"/>
+        <path class="track t3" data-line="web" pathLength="1" d="M498 64H1050Q1108 64 1108 122V128Q1108 186 1050 186H256"/>
+        <path class="track t4" data-line="linux" pathLength="1" d="M498 317H982"/>
+        <g class="badge b1" data-line="cloud"><circle cx="377" cy="64" r="12"/><text x="377" y="69" text-anchor="middle">1</text></g>
+        <g class="badge b2" data-line="security"><circle cx="256" cy="248" r="12"/><text x="256" y="253" text-anchor="middle">2</text></g>
+        <g class="badge b3" data-line="web"><circle cx="1108" cy="125" r="12"/><text x="1108" y="130" text-anchor="middle">3</text></g>
+        <g class="badge b4" data-line="linux"><circle cx="861" cy="317" r="12"/><text x="861" y="322" text-anchor="middle">4</text></g>
+        <a href="projects/omen-space/" tabindex="-1" data-lines="security linux"><circle class="hit" cx="740" cy="312" r="26"/><circle class="stop" cx="740" cy="312" r="12"/><text x="740" y="350" text-anchor="middle">OMEN Space</text></a>
+        <a href="projects/aws-eks-platform/" tabindex="-1" data-lines="cloud security"><circle class="hit" cx="14" cy="69" r="26"/><circle class="stop" cx="14" cy="69" r="12"/><text x="0" y="37" text-anchor="start">AWS EKS Platform</text></a>
+        <a href="projects/azure-landing-zone/" tabindex="-1" data-lines="cloud security"><circle class="hit" cx="256" cy="69" r="26"/><circle class="stop" cx="256" cy="69" r="12"/><text x="256" y="37" text-anchor="middle">Azure Landing Zone</text></a>
+        <a href="projects/atalaia/" tabindex="-1" data-lines="security linux"><circle class="hit" cx="498" cy="312" r="26"/><circle class="stop" cx="498" cy="312" r="12"/><text x="498" y="350" text-anchor="middle">Atalaia</text></a>
+        <a href="projects/confere/" tabindex="-1" data-lines="security web"><circle class="hit" cx="256" cy="186" r="26"/><circle class="stop" cx="256" cy="186" r="12"/><text x="231" y="192" text-anchor="end">Confere</text></a>
+        <a href="projects/slicepizza/" tabindex="-1" data-lines="cloud web"><circle class="hit" cx="498" cy="64" r="26"/><circle class="stop" cx="498" cy="64" r="12"/><text x="498" y="37" text-anchor="middle">SlicePizza</text></a>
+        <a href="projects/sentinela-fogo/" tabindex="-1" data-lines="web"><circle class="hit" cx="982" cy="64" r="26"/><circle class="stop" cx="982" cy="64" r="9"/><text x="982" y="37" text-anchor="middle">Sentinela do Fogo</text></a>
+        <a href="projects/caderneta/" tabindex="-1" data-lines="web"><circle class="hit" cx="740" cy="64" r="26"/><circle class="stop" cx="740" cy="64" r="9"/><text x="740" y="37" text-anchor="middle">Caderneta</text></a>
+        <a href="projects/garimpo/" tabindex="-1" data-lines="web"><circle class="hit" cx="498" cy="186" r="26"/><circle class="stop" cx="498" cy="186" r="9"/><text x="498" y="224" text-anchor="middle">Garimpo</text></a>
+        <a href="projects/sintonia/" tabindex="-1" data-lines="linux"><circle class="hit" cx="982" cy="317" r="26"/><circle class="stop" cx="982" cy="317" r="9"/><text x="982" y="350" text-anchor="middle">Sintonia</text></a>
+        <a href="projects/varhub/" tabindex="-1" data-lines="web"><circle class="hit" cx="740" cy="186" r="26"/><circle class="stop" cx="740" cy="186" r="9"/><text x="740" y="224" text-anchor="middle">VARHub</text></a>
+        <a href="projects/recompile/" tabindex="-1" data-lines="web"><circle class="hit" cx="982" cy="186" r="26"/><circle class="stop" cx="982" cy="186" r="9"/><text x="982" y="224" text-anchor="middle">RECOMPILE</text></a>
+      </svg>
+      <ul class="cards" id="cards">
+        <li class="card top" data-lines="security linux">
+          <div class="shot"><img src="assets/projects/omen-space.webp" srcset="assets/projects/omen-space.webp 720w, assets/projects/omen-space-large.webp 1440w" sizes="(max-width: 800px) 92vw, 630px" width="720" height="450" alt="The Network page of OMEN Space: live speed and latency, and switches for less lag under load, game priority and Dual Force." loading="lazy"></div>
+          <div class="words">
+            <div class="title"><h3><a href="projects/omen-space/">OMEN Space</a></h3><p class="lns" title="Security &amp; networks, Linux &amp; systems"><span class="ln l2" aria-hidden="true">2</span><span class="ln l4" aria-hidden="true">4</span><span class="vh">Lines: Security &amp; networks, Linux &amp; systems</span></p></div>
+            <p class="sum">An open-source control centre for HP OMEN and VICTUS laptops on Linux. I started by reporting bugs from my own laptop, went on to build its network tools and Security tab, and was invited to help maintain it.</p>
+            <p class="proof">37 merged pull requests in a project with about 300 stars</p>
+            <p class="stack">Rust, Bash, nftables, D-Bus, polkit</p>
+            <p class="links"><a href="https://github.com/omenspace/omen-space/pulls?q=is%3Apr+author%3AEttoreCSenatore+is%3Amerged" rel="noopener">My pull requests<span class="vh"> of OMEN Space</span></a> <a href="https://github.com/omenspace/omen-space" rel="noopener">Project<span class="vh"> of OMEN Space</span></a></p>
           </div>
         </li>
-        <li>
-          <div class="when">Jan 2023 – Jan 2025</div>
-          <div class="what">
-            <img src="assets/images/varlab_virtual_and_augmented_reality_lab_logo.jpeg" width="56" height="56" alt="VARLab logo" loading="lazy">
-            <div>
-              <h3>Software QA &amp; DevOps Collaborator</h3>
-              <p class="org">Centre for Virtual Reality Innovation (VARLab) · Contract, part-time · Waterloo, ON (remote)</p>
-              <ul class="bullets">
-                <li>Validated deployments across environments with automated integration tests and health checks, applying observability principles from my SOC background to diagnose issues quickly.</li>
-                <li>Enforced Git best practices (branching, semantic commits) for audit-ready change traceability that laid the groundwork for CI/CD, and joined code reviews with a security-first lens.</li>
-                <li>Provisioned isolated test environments with scripts, applying Infrastructure as Code principles for reproducible dev and staging, and automated test data generation.</li>
-                <li>Built a knowledge base of incident reports and root causes, and explored LLM summarization to categorize failures and reduce mean time to resolution.</li>
-              </ul>
-            </div>
+        <li class="card wide" data-lines="cloud security">
+          <div class="shot"><svg class="art" viewBox="0 0 560 350" role="img" aria-label="The route of a change: pull request, scan, plan, human approval, apply, cluster."><path class="track t1" d="M70 118H448Q506 118 506 176Q506 234 448 234H70"/><g class="dots"><circle class="stop" cx="70" cy="118" r="11"/><circle class="stop" cx="259" cy="118" r="11"/><circle class="stop" cx="448" cy="118" r="11"/><circle class="stop big" cx="448" cy="234" r="15"/><circle class="stop" cx="259" cy="234" r="11"/><circle class="stop full" cx="70" cy="234" r="15"/></g><g class="names"><text x="56" y="86">Pull request</text><text x="259" y="86" text-anchor="middle">Scan</text><text x="448" y="86" text-anchor="middle">Plan</text><text x="448" y="280" text-anchor="middle">Approve</text><text x="259" y="280" text-anchor="middle">Apply</text><text x="56" y="280">Cluster</text><text class="note" x="448" y="304" text-anchor="middle">by a person</text><text class="note" x="56" y="304">kept in sync by ArgoCD</text></g></svg></div>
+          <div class="words">
+            <div class="title"><h3><a href="projects/aws-eks-platform/">AWS EKS Platform</a></h3><p class="lns" title="Cloud &amp; platform, Security &amp; networks"><span class="ln l1" aria-hidden="true">1</span><span class="ln l2" aria-hidden="true">2</span><span class="vh">Lines: Cloud &amp; platform, Security &amp; networks</span></p></div>
+            <p class="sum">A Kubernetes platform on AWS, all in Terraform. The pipeline scans and plans each change, applies it from a separate production environment, and never stores an AWS key.</p>
+            <p class="stack">AWS, Terraform, EKS, ArgoCD, GitHub Actions, Prometheus</p>
+            <p class="links"><a href="https://github.com/EttoreCSenatore/aws-eks-platform" rel="noopener">Source<span class="vh"> of AWS EKS Platform</span></a></p>
           </div>
         </li>
-        <li>
-          <div class="when">Jan 2023 – Aug 2025</div>
-          <div class="what">
-            <div>
-              <h3>Ontario College Diploma, Computer Programming</h3>
-              <p class="org">Conestoga College · Waterloo, ON</p>
-              <ul class="bullets">
-                <li>Object-oriented analysis and design, agile methods, and business and web application development in Java, C# and open-source tools.</li>
-                <li>Independent projects including a Network Diagnostic PWA, built on a Linux (Mint) workflow, plus contributions to community software-restoration projects.</li>
-                <li>Capstone: VARHub, an AR/VR project showcase with QR-code access, 3D and 360° viewers, feedback and an admin dashboard, built for VARLab.</li>
-              </ul>
-            </div>
+        <li class="card wide" data-lines="cloud security">
+          <div class="shot"><svg class="art" viewBox="0 0 560 350" role="img" aria-label="A hub network connected to an app spoke, a data spoke and private storage. Direct internet access is denied."><path class="track t1" d="M280 175L400 85H470"/><path class="track t1" d="M280 175L400 265H470"/><path class="track t2" d="M280 175L160 85H90"/><path class="closed" d="M90 265H160L222 219"/><path class="bar" d="M212 205L236 237"/><g class="dots"><circle class="stop big" cx="280" cy="175" r="30"/><circle class="stop" cx="470" cy="85" r="11"/><circle class="stop" cx="470" cy="265" r="11"/><circle class="stop" cx="90" cy="85" r="11"/></g><g class="names"><text x="280" y="182" text-anchor="middle">Hub</text><text x="470" y="55" text-anchor="middle">App spoke</text><text x="470" y="307" text-anchor="middle">Data spoke</text><text x="90" y="55" text-anchor="middle">Private storage</text><text x="90" y="307" text-anchor="middle">Internet</text><text class="note" x="90" y="331" text-anchor="middle">denied by default</text></g></svg></div>
+          <div class="words">
+            <div class="title"><h3><a href="projects/azure-landing-zone/">Azure Landing Zone</a></h3><p class="lns" title="Cloud &amp; platform, Security &amp; networks"><span class="ln l1" aria-hidden="true">1</span><span class="ln l2" aria-hidden="true">2</span><span class="vh">Lines: Cloud &amp; platform, Security &amp; networks</span></p></div>
+            <p class="sum">A small, secure-by-default Azure foundation in Terraform: a hub with spokes, doors closed unless a rule opens them, storage reachable only over a private link, and deployments without a stored secret.</p>
+            <p class="stack">Azure, Terraform, Private Link, Entra ID, GitHub Actions, Checkov</p>
+            <p class="links"><a href="https://github.com/EttoreCSenatore/azure-landing-zone" rel="noopener">Source<span class="vh"> of Azure Landing Zone</span></a> <a href="https://ettorecsenatore.github.io/azure-landing-zone/" rel="noopener">Documentation<span class="vh"> of Azure Landing Zone</span></a></p>
           </div>
         </li>
-        <li>
-          <div class="when">Dec 2021 – Dec 2022</div>
-          <div class="what">
-            <div>
-              <h3>Research &amp; Project Assistant (internship)</h3>
-              <p class="org">CEBRI, Brazilian Center for International Relations · São Paulo, Brazil (remote)</p>
-              <ul class="bullets">
-                <li>Managed complex datasets and coordinated cross-functional stakeholders for international research projects.</li>
-                <li>Streamlined data workflows with digital automation tools, improving delivery timelines.</li>
-              </ul>
-            </div>
+        <li class="card small" data-lines="security linux">
+          <div class="shot"><img src="assets/projects/atalaia.webp" width="720" height="450" alt="Atalaia&#x27;s device list: seven devices with their state, address, name and maker." loading="lazy"></div>
+          <div class="words">
+            <div class="title"><h3><a href="projects/atalaia/">Atalaia</a></h3><p class="lns" title="Security &amp; networks, Linux &amp; systems"><span class="ln l2" aria-hidden="true">2</span><span class="ln l4" aria-hidden="true">4</span><span class="vh">Lines: Security &amp; networks, Linux &amp; systems</span></p></div>
+            <p class="means">Portuguese for “watchtower”</p>
+            <p class="sum">Keeps watch over a home or office network. One Go program finds the devices, remembers them, and warns you when something new or risky appears.</p>
+            <p class="stack">Go, Svelte, SQLite, Docker, systemd</p>
+            <p class="links"><a href="https://github.com/EttoreCSenatore/atalaia" rel="noopener">Source<span class="vh"> of Atalaia</span></a> <a href="https://ettorecsenatore.github.io/atalaia/" rel="noopener">Documentation<span class="vh"> of Atalaia</span></a> <a href="https://ettorecsenatore.github.io/atalaia/demo/" rel="noopener">Live demo<span class="vh"> of Atalaia</span></a></p>
           </div>
         </li>
-        <li>
-          <div class="when">Jan 2020 – Dec 2021</div>
-          <div class="what">
-            <div>
-              <h3>Digital Strategy &amp; Data Specialist (freelance)</h3>
-              <p class="org">Estímulo Escolar · São Paulo, Brazil</p>
-              <ul class="bullets">
-                <li>Analyzed engagement and conversion data to optimize digital platform performance, and ran automated marketing workflows.</li>
-                <li>Acted as technical liaison on freelance web projects, making sure deliverables met functional and UX requirements.</li>
-              </ul>
-            </div>
+        <li class="card small" data-lines="security web">
+          <div class="shot"><img src="assets/projects/confere.webp" width="720" height="450" alt="A Confere result marked Attention: the company opened less than six months ago, with the rule behind the warning." loading="lazy"></div>
+          <div class="words">
+            <div class="title"><h3><a href="projects/confere/">Confere</a></h3><p class="lns" title="Security &amp; networks, Web apps &amp; games"><span class="ln l2" aria-hidden="true">2</span><span class="ln l3" aria-hidden="true">3</span><span class="vh">Lines: Security &amp; networks, Web apps &amp; games</span></p></div>
+            <p class="means">Portuguese for “check it”</p>
+            <p class="sum">Check before you pay. Looks up a Brazilian company or bank in public records and explains every warning sign, without keeping what you searched for.</p>
+            <p class="stack">Python, FastAPI, React, Docker, Caddy</p>
+            <p class="links"><a href="https://github.com/EttoreCSenatore/confere" rel="noopener">Source<span class="vh"> of Confere</span></a> <a href="https://ettorecsenatore.github.io/confere/" rel="noopener">Documentation<span class="vh"> of Confere</span></a></p>
           </div>
         </li>
-        <li>
-          <div class="when">Oct 2019 – Jan 2020</div>
-          <div class="what">
-            <div>
-              <h3>Marketing &amp; Business Development Consultant (freelance)</h3>
-              <p class="org">Career Contacts · Vancouver, BC (remote)</p>
-              <ul class="bullets">
-                <li>Web specialist and digital designer: engagement analysis, marketing automation and web project liaison.</li>
-              </ul>
-            </div>
+        <li class="card small" data-lines="cloud web">
+          <div class="shot"><img src="assets/projects/slicepizza.webp" width="720" height="450" alt="The kitchen board: orders in three columns, New, In the oven and On the way." loading="lazy"></div>
+          <div class="words">
+            <div class="title"><h3><a href="projects/slicepizza/">SlicePizza</a></h3><p class="lns" title="Cloud &amp; platform, Web apps &amp; games"><span class="ln l1" aria-hidden="true">1</span><span class="ln l3" aria-hidden="true">3</span><span class="vh">Lines: Cloud &amp; platform, Web apps &amp; games</span></p></div>
+            <p class="sum">An ordering system for a fictional pizzeria, built by a small team to learn DevOps the honest way: hit the problem first, then pick the tool.</p>
+            <p class="stack">FastAPI, PostgreSQL, RabbitMQ, Docker, Caddy, GitHub Actions</p>
+            <p class="links"><a href="https://github.com/SenatoreTeam/SlicePizza" rel="noopener">Source<span class="vh"> of SlicePizza</span></a> <a href="https://github.com/SenatoreTeam/SlicePizza/tree/main/docs" rel="noopener">Documentation<span class="vh"> of SlicePizza</span></a></p>
           </div>
         </li>
-        <li>
-          <div class="when">May 2019 – Oct 2019</div>
-          <div class="what">
-            <div>
-              <h3>Marketing &amp; Business Development Coordinator (Project &amp; Operations)</h3>
-              <p class="org">CityQuest Entertainment &amp; Education Ltd. · Contract, full-time · Vancouver, BC</p>
-              <ul class="bullets">
-                <li>Coordinated project logistics in an international environment, managing budgets and resource allocation.</li>
-                <li>Identified operational bottlenecks and put systematic fixes in place to improve team output and event execution.</li>
-                <li>Facilitated communication between technical and non-technical teams to keep milestones on track.</li>
-              </ul>
-            </div>
+        <li class="card small" data-lines="web">
+          <div class="shot"><img src="assets/projects/sentinela-fogo.webp" width="720" height="450" alt="A map of Brazil with fire hotspots in orange, monitored areas and the latest alert." loading="lazy"></div>
+          <div class="words">
+            <div class="title"><h3><a href="projects/sentinela-fogo/">Sentinela do Fogo</a></h3><p class="lns" title="Web apps &amp; games"><span class="ln l3" aria-hidden="true">3</span><span class="vh">Lines: Web apps &amp; games</span></p></div>
+            <p class="means">Portuguese for “fire sentinel”</p>
+            <p class="sum">Wildfire early warning for Brazil. Combines satellite hotspots, a daily fire-danger index and optional ESP32 sensors, and alerts the people nearby.</p>
+            <p class="stack">Python, FastAPI, React, MQTT, ESP32, Docker</p>
+            <p class="links"><a href="https://github.com/EttoreCSenatore/sentinela-fogo" rel="noopener">Source<span class="vh"> of Sentinela do Fogo</span></a> <a href="https://ettorecsenatore.github.io/sentinela-fogo/" rel="noopener">Documentation<span class="vh"> of Sentinela do Fogo</span></a></p>
           </div>
         </li>
-      </ol>
-      <h3 class="subhead">Certifications</h3>
-      <ul class="certs">
-        <li><strong>Cybersecurity: Security Gap Assessment in Energy</strong><span>Ontario Tech Talent · Aug 2024</span></li>
-        <li><strong>Cybersecurity: Incident Reporting and Response in Energy</strong><span>Ontario Tech Talent · Jul 2024</span></li>
-        <li><strong>Cybersecurity: Vulnerability Assessment in Energy</strong><span>Ontario Tech Talent · Jun 2024</span></li>
+        <li class="card small" data-lines="web">
+          <div class="shot"><img src="assets/projects/caderneta.webp" width="720" height="450" alt="A teacher&#x27;s gradebook in Caderneta: students, three assessments, the average and attendance." loading="lazy"></div>
+          <div class="words">
+            <div class="title"><h3><a href="projects/caderneta/">Caderneta</a></h3><p class="lns" title="Web apps &amp; games"><span class="ln l3" aria-hidden="true">3</span><span class="vh">Lines: Web apps &amp; games</span></p></div>
+            <p class="means">Portuguese for “school record book”</p>
+            <p class="sum">Grades, attendance, messages and exams for a school, in the browser or offline. Each school&#x27;s data is kept apart and health records are encrypted.</p>
+            <p class="stack">Python, FastAPI, PostgreSQL, React, TypeScript</p>
+            <p class="links"><a href="https://github.com/EttoreCSenatore/caderneta" rel="noopener">Source<span class="vh"> of Caderneta</span></a> <a href="https://ettorecsenatore.github.io/caderneta/" rel="noopener">Documentation<span class="vh"> of Caderneta</span></a></p>
+          </div>
+        </li>
+        <li class="card small" data-lines="web">
+          <div class="shot"><img src="assets/projects/garimpo.webp" width="720" height="450" alt="Garimpo&#x27;s Explore page: filters for brand, size and price above three running shoes." loading="lazy"></div>
+          <div class="words">
+            <div class="title"><h3><a href="projects/garimpo/">Garimpo</a></h3><p class="lns" title="Web apps &amp; games"><span class="ln l3" aria-hidden="true">3</span><span class="vh">Lines: Web apps &amp; games</span></p></div>
+            <p class="means">Portuguese for “prospecting for a good find”</p>
+            <p class="sum">Keeps a fresh copy of a sports store&#x27;s catalogue so people can search it in plain words, compare products and follow prices over time.</p>
+            <p class="stack">Python, FastAPI, SQLite, React</p>
+            <p class="links"><a href="https://github.com/EttoreCSenatore/garimpo" rel="noopener">Source<span class="vh"> of Garimpo</span></a> <a href="https://ettorecsenatore.github.io/garimpo/" rel="noopener">Documentation<span class="vh"> of Garimpo</span></a></p>
+          </div>
+        </li>
+        <li class="card small" data-lines="linux">
+          <div class="shot"><img src="assets/projects/sintonia.webp" width="720" height="450" alt="Sintonia&#x27;s equaliser with a ten-band curve." loading="lazy"></div>
+          <div class="words">
+            <div class="title"><h3><a href="projects/sintonia/">Sintonia</a></h3><p class="lns" title="Linux &amp; systems"><span class="ln l4" aria-hidden="true">4</span><span class="vh">Lines: Linux &amp; systems</span></p></div>
+            <p class="means">Portuguese for “tuning in”</p>
+            <p class="sum">The SteelSeries Arctis Nova 7 headset has no official Linux software, so I wrote it: mixer, equaliser, noise-reduced microphone and surround.</p>
+            <p class="stack">Rust, GTK 4, PipeWire, USB HID</p>
+            <p class="links"><a href="https://github.com/EttoreCSenatore/sintonia" rel="noopener">Source<span class="vh"> of Sintonia</span></a> <a href="https://ettorecsenatore.github.io/sintonia/" rel="noopener">Documentation<span class="vh"> of Sintonia</span></a></p>
+          </div>
+        </li>
+        <li class="card small" data-lines="web">
+          <div class="shot"><img src="assets/projects/varhub.webp" width="720" height="450" alt="VARHub on a phone: the home page with a Scan a QR code button, and the list of projects." loading="lazy"></div>
+          <div class="words">
+            <div class="title"><h3><a href="projects/varhub/">VARHub</a></h3><p class="lns" title="Web apps &amp; games"><span class="ln l3" aria-hidden="true">3</span><span class="vh">Lines: Web apps &amp; games</span></p></div>
+            <p class="sum">My college capstone, rebuilt as open source. Scan a QR code and open a 3D model in augmented reality or a 360° video, right in the phone&#x27;s browser.</p>
+            <p class="stack">React, Three.js, Express, PostgreSQL, Docker</p>
+            <p class="links"><a href="https://github.com/EttoreCSenatore/varhub-client" rel="noopener">Client<span class="vh"> of VARHub</span></a> <a href="https://github.com/EttoreCSenatore/varhub-server" rel="noopener">Server<span class="vh"> of VARHub</span></a> <a href="https://ettorecsenatore.github.io/varhub-client/" rel="noopener">Documentation<span class="vh"> of VARHub</span></a></p>
+          </div>
+        </li>
+        <li class="card small" data-lines="web">
+          <div class="shot"><img src="assets/projects/recompile.webp" width="720" height="450" alt="The robot hides from a patrolling guard in a green-lit laboratory." loading="lazy"></div>
+          <div class="words">
+            <div class="title"><h3><a href="projects/recompile/">RECOMPILE</a></h3><p class="lns" title="Web apps &amp; games"><span class="ln l3" aria-hidden="true">3</span><span class="vh">Lines: Web apps &amp; games</span></p></div>
+            <p class="sum">A browser game where you are an AI on the run inside a cleaning robot. The rules run apart from the 3D view, so they can be tested without a screen.</p>
+            <p class="stack">TypeScript, Three.js, Vite, Playwright</p>
+            <p class="links"><a href="https://ettorecsenatore.github.io/recompile/play/" rel="noopener">Play<span class="vh"> of RECOMPILE</span></a> <a href="https://github.com/EttoreCSenatore/recompile" rel="noopener">Source<span class="vh"> of RECOMPILE</span></a> <a href="https://ettorecsenatore.github.io/recompile/" rel="noopener">Documentation<span class="vh"> of RECOMPILE</span></a></p>
+          </div>
+        </li>
       </ul>
     </section>
 
-    <section class="wrap section contact" id="contact">
-      <h2 class="section-title"><span>04</span> Contact</h2>
-      <p class="lead"><strong>Available for remote contract and full-time work</strong> with teams in the US, Canada and Europe (US time zones, English or Portuguese). I help with AWS and Azure infrastructure, Terraform, CI/CD with built-in security scanning, Kubernetes and observability.</p>
-      <div class="cta">
-        <a class="btn primary" href="mailto:ettorecs@gmail.com?subject=Cloud%2FDevOps%20work">Hire me: ettorecs@gmail.com</a>
-        <a class="btn" href="https://www.linkedin.com/in/ettoresenatore/" rel="noopener">Message me on LinkedIn</a>
-        <a class="btn" href="https://github.com/EttoreCSenatore" rel="noopener">github.com/EttoreCSenatore</a>
+    <section class="wrap section split" id="practice">
+      <h2>How I work</h2>
+      <div>
+        <p class="intro">I came to cloud work from security monitoring and testing, so I look for what breaks and what leaks before it ships. These are habits you can check, counted on 24 December 2026 across the twelve repositories behind my own and my team's projects.</p>
+        <dl class="rows">
+          <div><dt>No stored cloud keys</dt><dd>Pipelines sign in to AWS and Azure with short-lived credentials, using one identity to plan and another to apply. On Azure, applying also waits for a person's approval. <a href="https://github.com/EttoreCSenatore/azure-landing-zone/blob/main/.github/workflows/terraform.yml" rel="noopener">See the workflow</a></dd></div>
+          <div><dt>Checked before it merges</dt><dd>Nine repositories run security checks in CI: Checkov, Trivy, CodeQL, Gitleaks, gosec or dependency audits, depending on the project.</dd></div>
+          <div><dt>A known supply chain</dt><dd>Nine pin every GitHub Action to an exact commit, four generate a software bill of materials, and Dependabot watches all twelve.</dd></div>
+          <div><dt>Backups that restore</dt><dd>Atalaia, Garimpo, Caderneta and VARHub test that a backup can be restored, instead of trusting that it exists.</dd></div>
+          <div><dt>Decisions on record</dt><dd>Seven keep a log of why things are the way they are. One entry explains why my team <a href="https://github.com/SenatoreTeam/SlicePizza/blob/main/docs/adr/0016-server-monitoring.md" rel="noopener">deleted its own monitoring stack</a>.</dd></div>
+          <div><dt>Documentation in two languages</dt><dd>Ten are documented in English and Brazilian Portuguese.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="wrap section split" id="experience">
+      <h2>Experience and education</h2>
+      <div>
+        <ol class="stops">
+          <li class="now">
+            <p class="when">Dec 2026 – Present</p>
+            <h3>Maintainer, OMEN Space</h3>
+            <p class="org">Open-source project, volunteer, remote</p>
+            <ul>
+              <li>Invited to the maintainer team of a Linux control centre for HP OMEN and VICTUS laptops, written in Rust, after 29 merged pull requests. The count is now 37.</li>
+              <li>Designed and built its network tools and Security tab, planned in public issues and delivered in stages. <a href="projects/omen-space/">What I did, one by one</a></li>
+            </ul>
+          </li>
+          <li>
+            <p class="when">Jan 2023 – Jan 2025</p>
+            <h3>Software QA &amp; DevOps Collaborator</h3>
+            <p class="org">Centre for Virtual Reality Innovation (VARLab), contract, part-time, Waterloo, ON (remote)</p>
+            <ul>
+              <li>Validated deployments across environments with automated integration tests and health checks, using what I knew from SOC work to diagnose problems quickly.</li>
+              <li>Set up isolated test environments with scripts, so dev and staging could be rebuilt the same way each time, and automated the test data.</li>
+              <li>Kept changes traceable with branching and commit rules that prepared the ground for CI/CD, and reviewed code with security in mind.</li>
+              <li>Built a knowledge base of incidents and root causes, and tried LLM summaries to sort failures and shorten the time to fix them.</li>
+            </ul>
+          </li>
+          <li>
+            <p class="when">Jan 2023 – Aug 2025</p>
+            <h3>Ontario College Diploma, Computer Programming</h3>
+            <p class="org">Conestoga College, Waterloo, ON</p>
+            <ul>
+              <li>Object-oriented analysis and design, agile methods, and business and web applications in Java, C# and open-source tools.</li>
+              <li>Capstone: <a href="projects/varhub/">VARHub</a>, an AR and VR project showcase built for VARLab. Other work included a network diagnostic web app.</li>
+            </ul>
+          </li>
+        </ol>
+        <h3 class="sub">Before that</h3>
+        <dl class="rows earlier">
+          <div><dt>Research &amp; Project Assistant, internship<span>Dec 2021 – Dec 2022</span></dt><dd>CEBRI, Brazilian Center for International Relations. Managed complex datasets for international research projects and automated parts of the data work.</dd></div>
+          <div><dt>Digital Strategy &amp; Data Specialist, freelance<span>Jan 2020 – Dec 2021</span></dt><dd>Estímulo Escolar, São Paulo. Analysed engagement and conversion data, ran marketing automation and was the technical contact on web projects.</dd></div>
+          <div><dt>Marketing &amp; Business Development Consultant, freelance<span>Oct 2019 – Jan 2020</span></dt><dd>Career Contacts, Vancouver, BC. Web specialist and digital designer.</dd></div>
+          <div><dt>Marketing &amp; Business Development Coordinator<span>May 2019 – Oct 2019</span></dt><dd>CityQuest Entertainment &amp; Education, Vancouver, BC. Coordinated logistics, budgets and people, and kept technical and non-technical teams on schedule.</dd></div>
+        </dl>
+        <h3 class="sub">Certifications</h3>
+        <dl class="rows earlier">
+          <div><dt>Cybersecurity in Energy<span>Ontario Tech Talent, Jun – Aug 2024</span></dt><dd>Three certificates: Vulnerability Assessment, Incident Reporting and Response, and Security Gap Assessment.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="wrap section split" id="skills">
+      <h2>Skills</h2>
+      <div>
+        <p class="intro">Everything in this first list is in use in the projects above.</p>
+        <dl class="rows">
+          <div><dt>Cloud and infrastructure as code</dt><dd>AWS (VPC, EKS, IAM, KMS, S3, CloudWatch), Azure (VNet, NSG, Private Link, Policy, Entra ID), Terraform, GitHub OIDC</dd></div>
+          <div><dt>Containers and platform</dt><dd>Kubernetes, Helm, ArgoCD, Docker, Docker Compose, Caddy</dd></div>
+          <div><dt>CI/CD and security</dt><dd>GitHub Actions, Checkov, TFLint, Trivy, CodeQL, Gitleaks, Dependabot</dd></div>
+          <div><dt>Observability</dt><dd>Prometheus, Grafana, structured logs</dd></div>
+          <div><dt>Development</dt><dd>Python, TypeScript, Go, Rust, C/C++ (ESP32), Bash, SQL, FastAPI, Node.js, Express, React, Svelte, Three.js</dd></div>
+          <div><dt>Data and messaging</dt><dd>PostgreSQL, SQLite, Redis, RabbitMQ, MQTT</dd></div>
+          <div><dt>Linux and networking</dt><dd>systemd, D-Bus, nftables, traffic shaping, PipeWire, GTK 4</dd></div>
+          <div><dt>Testing and documentation</dt><dd>pytest, Vitest, Playwright, Docusaurus</dd></div>
+        </dl>
+        <h3 class="sub">From work and study</h3>
+        <p class="intro">Used on the job or in my studies, not in my public repositories.</p>
+        <p>AWS (EC2, CloudTrail), CloudFormation, GitLab CI, Jenkins, SonarQube, Snyk, ELK Stack, Datadog, log anomaly detection in Python, OpenAI API, AWS Bedrock, LangChain, prompt engineering, Java, C#</p>
+      </div>
+    </section>
+
+    <section class="wrap section split" id="contact">
+      <h2>Contact</h2>
+      <div>
+        <p class="big">I'm available for remote contract and full-time work with teams in the US, Canada and Europe.</p>
+        <p class="intro">I can help with AWS and Azure infrastructure, Terraform, Kubernetes, observability, and CI/CD with security checks built in. I work in US time zones, in English or Portuguese.</p>
+        <p class="actions">
+          <a class="btn primary" href="mailto:ettorecs@gmail.com?subject=Cloud%2FDevOps%20work">Email ettorecs@gmail.com</a>
+          <a class="btn" href="https://www.linkedin.com/in/ettoresenatore/" rel="noopener">Message me on LinkedIn</a>
+        </p>
       </div>
     </section>
   </main>
 
-  <footer class="wrap foot">
-    <p>© <span id="year">2026</span> Ettore Ciambra Senatore · São Paulo, Brazil</p>
+  <footer class="foot">
+    <div class="wrap">
+      <p>© <span id="year">2026</span> Ettore Ciambra Senatore, São Paulo, Brazil</p>
+      <p><a href="https://github.com/EttoreCSenatore/Portifolio" rel="noopener">Source of this site</a></p>
+    </div>
   </footer>
-
   <script src="js/main.js" defer></script>
 </body>
 </html>

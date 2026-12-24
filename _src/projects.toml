@@ -1,0 +1,258 @@
+# Every project fact on the site lives here: the cards, the map, the project pages and the counts
+# are built from this file. After editing, run: python3 _src/build.py
+#
+# Check a fact in the repository before writing it here (README, releases, code), not in an old card.
+
+[facts]                          # used in any text as {{name}}
+omen_prs = 37                    # gh search prs --author EttoreCSenatore --repo omenspace/omen-space --merged --limit 200 --json number --jq length
+omen_prs_date = "24 December 2026"
+omen_stars = "about 300"
+
+# ── Lines ────────────────────────────────────────────────────────────────────
+# A line is an area of work. Numbers and colours follow the São Paulo metro (1 blue, 2 green, 3 red,
+# 4 yellow). `stops` is the order on the line and decides which projects belong to it.
+# `path` and `badge` draw the line on the home page map (a 1120 × 362 canvas).
+
+[[line]]
+key = "cloud"
+name = "Cloud & platform"
+stops = ["aws-eks-platform", "azure-landing-zone", "slicepizza"]
+path = "M14 64H498"
+badge = [377, 64]
+
+[[line]]
+key = "security"
+name = "Security & networks"
+stops = ["aws-eks-platform", "azure-landing-zone", "confere", "atalaia", "omen-space"]
+path = "M14 74H244Q256 74 256 86V252Q256 307 311 307H740"
+badge = [256, 248]
+
+[[line]]
+key = "web"
+name = "Web apps & games"
+stops = ["slicepizza", "caderneta", "sentinela-fogo", "recompile", "varhub", "garimpo", "confere"]
+path = "M498 64H1050Q1108 64 1108 122V128Q1108 186 1050 186H256"
+badge = [1108, 125]
+
+[[line]]
+key = "linux"
+name = "Linux & systems"
+stops = ["atalaia", "omen-space", "sintonia"]
+path = "M498 317H982"
+badge = [861, 317]
+
+# ── Projects ─────────────────────────────────────────────────────────────────
+# Order here is the order on the home page. size: top (full width), wide (half) or small (a third).
+# summary: the card, at most 40 words. lead: the top of the project page.
+# at: the stop on the map (x, y) and the baseline of its name; label: where the name goes.
+# image: assets/projects/<image>.webp (720 × 450) and <image>-large.webp; art: _src/art/<art>.svg instead.
+
+[[project]]
+slug = "omen-space"
+name = "OMEN Space"
+size = "top"
+summary = "An open-source control centre for HP OMEN and VICTUS laptops on Linux. I started by reporting bugs from my own laptop, went on to build its network tools and Security tab, and was invited to help maintain it."
+proof = "{{omen_prs}} merged pull requests in a project with {{omen_stars}} stars"
+lead = "OMEN Space controls fans, power, battery, lighting and network on HP OMEN and VICTUS laptops under Linux. I came in as a user with a broken fan mode and I'm now one of its maintainers."
+description = "What Ettore Senatore built and fixed in OMEN Space, an open-source Linux project he helps maintain: {{omen_prs}} merged pull requests, each with the problem and the fix."
+stack = ["Rust", "Bash", "nftables", "D-Bus", "polkit"]
+role = "Maintainer, since December 2026"
+status = "{{omen_prs}} merged pull requests on {{omen_prs_date}}"
+license = "GPL-3.0"
+links = [["My pull requests", "https://github.com/omenspace/omen-space/pulls?q=is%3Apr+author%3AEttoreCSenatore+is%3Amerged"], ["Project", "https://github.com/omenspace/omen-space"]]
+image = "omen-space"
+alt = "The Network page of OMEN Space: live speed and latency, and switches for less lag under load, game priority and Dual Force."
+caption = "The Network page in OMEN Space 2.9. Screenshot from the project, GPL-3.0."
+at = [740, 312, 350]
+label = "middle"
+
+[[project]]
+slug = "aws-eks-platform"
+name = "AWS EKS Platform"
+size = "wide"
+summary = "A Kubernetes platform on AWS, all in Terraform. The pipeline scans and plans each change, applies it from a separate production environment, and never stores an AWS key."
+lead = "A Kubernetes platform on AWS where every change is meant to go through a pull request, a security scan and a person who approves it."
+stack = ["AWS", "Terraform", "EKS", "ArgoCD", "GitHub Actions", "Prometheus"]
+role = "Author"
+status = "Reference platform, ready to deploy to an AWS account"
+license = "MIT"
+links = [["Source", "https://github.com/EttoreCSenatore/aws-eks-platform"]]
+art = "eks"
+alt = "The route of a change: pull request, scan, plan, human approval, apply, cluster."
+at = [14, 69, 37]
+label = "start"
+
+[[project]]
+slug = "azure-landing-zone"
+name = "Azure Landing Zone"
+size = "wide"
+summary = "A small, secure-by-default Azure foundation in Terraform: a hub with spokes, doors closed unless a rule opens them, storage reachable only over a private link, and deployments without a stored secret."
+lead = "The first things an Azure subscription needs: separate networks, doors closed by default, and deployments that don't depend on a stored secret."
+stack = ["Azure", "Terraform", "Private Link", "Entra ID", "GitHub Actions", "Checkov"]
+role = "Author"
+status = "v0.1, tested in CI"
+license = "Apache-2.0"
+links = [["Source", "https://github.com/EttoreCSenatore/azure-landing-zone"], ["Documentation", "https://ettorecsenatore.github.io/azure-landing-zone/"]]
+art = "azure"
+alt = "A hub network connected to an app spoke, a data spoke and private storage. Direct internet access is denied."
+at = [256, 69, 37]
+label = "middle"
+
+[[project]]
+slug = "atalaia"
+name = "Atalaia"
+means = "watchtower"
+size = "small"
+summary = "Keeps watch over a home or office network. One Go program finds the devices, remembers them, and warns you when something new or risky appears."
+lead = "One Go program that keeps watch over your network: what is connected, what is new and what looks risky."
+stack = ["Go", "Svelte", "SQLite", "Docker", "systemd"]
+role = "Author"
+status = "v0.8.0"
+license = "AGPL-3.0"
+links = [["Source", "https://github.com/EttoreCSenatore/atalaia"], ["Documentation", "https://ettorecsenatore.github.io/atalaia/"], ["Live demo", "https://ettorecsenatore.github.io/atalaia/demo/"]]
+image = "atalaia"
+alt = "Atalaia's device list: seven devices with their state, address, name and maker."
+caption = "The device list, with demo data."
+at = [498, 312, 350]
+label = "middle"
+
+[[project]]
+slug = "confere"
+name = "Confere"
+means = "check it"
+size = "small"
+summary = "Check before you pay. Looks up a Brazilian company or bank in public records and explains every warning sign, without keeping what you searched for."
+lead = "Look up a Brazilian company or bank before you send money, and see in plain words why something deserves a second look."
+stack = ["Python", "FastAPI", "React", "Docker", "Caddy"]
+role = "Author"
+status = "v0.1.0"
+license = "AGPL-3.0"
+links = [["Source", "https://github.com/EttoreCSenatore/confere"], ["Documentation", "https://ettorecsenatore.github.io/confere/"]]
+image = "confere"
+alt = "A Confere result marked Attention: the company opened less than six months ago, with the rule behind the warning."
+caption = "A result with its reasons, for a made-up company."
+at = [256, 186, 192]
+label = "left"
+
+[[project]]
+slug = "slicepizza"
+name = "SlicePizza"
+size = "small"
+summary = "An ordering system for a fictional pizzeria, built by a small team to learn DevOps the honest way: hit the problem first, then pick the tool."
+lead = "An online ordering system for a fictional pizzeria. Three of us build it in phases, and each phase starts with a problem before anyone picks a tool."
+stack = ["FastAPI", "PostgreSQL", "RabbitMQ", "Docker", "Caddy", "GitHub Actions"]
+role = "Team project, three people"
+status = "v1.7.2"
+license = "Apache-2.0"
+links = [["Source", "https://github.com/SenatoreTeam/SlicePizza"], ["Documentation", "https://github.com/SenatoreTeam/SlicePizza/tree/main/docs"]] # slicepizza-docs.senatore.tech did not resolve on 2026-12-24; switch back when the domain works
+image = "slicepizza"
+alt = "The kitchen board: orders in three columns, New, In the oven and On the way."
+caption = "The kitchen board, with made-up customers."
+at = [498, 64, 37]
+label = "middle"
+
+[[project]]
+slug = "sentinela-fogo"
+name = "Sentinela do Fogo"
+means = "fire sentinel"
+size = "small"
+summary = "Wildfire early warning for Brazil. Combines satellite hotspots, a daily fire-danger index and optional ESP32 sensors, and alerts the people nearby."
+lead = "Wildfire early warning for Brazil. It works from satellite and weather data alone, and gets sharper with low-cost sensors on the ground."
+stack = ["Python", "FastAPI", "React", "MQTT", "ESP32", "Docker"]
+role = "Author"
+status = "Open source, runs on your own server"
+license = "MIT"
+links = [["Source", "https://github.com/EttoreCSenatore/sentinela-fogo"], ["Documentation", "https://ettorecsenatore.github.io/sentinela-fogo/"]]
+image = "sentinela-fogo"
+alt = "A map of Brazil with fire hotspots in orange, monitored areas and the latest alert."
+caption = "The dashboard, in Portuguese. Hotspots from INPE, map © OpenStreetMap contributors."
+at = [982, 64, 37]
+label = "middle"
+
+[[project]]
+slug = "caderneta"
+name = "Caderneta"
+means = "school record book"
+size = "small"
+summary = "Grades, attendance, messages and exams for a school, in the browser or offline. Each school's data is kept apart and health records are encrypted."
+lead = "Grades, attendance, messages, calendar and exams for a school, in the browser or as an app that keeps working offline."
+stack = ["Python", "FastAPI", "PostgreSQL", "React", "TypeScript"]
+role = "Author"
+status = "v0.10.1, before its first pilot"
+license = "AGPL-3.0"
+links = [["Source", "https://github.com/EttoreCSenatore/caderneta"], ["Documentation", "https://ettorecsenatore.github.io/caderneta/"]]
+image = "caderneta"
+alt = "A teacher's gradebook in Caderneta: students, three assessments, the average and attendance."
+caption = "The teacher's gradebook, in Portuguese, with made-up students."
+at = [740, 64, 37]
+label = "middle"
+
+[[project]]
+slug = "garimpo"
+name = "Garimpo"
+means = "prospecting for a good find"
+size = "small"
+summary = "Keeps a fresh copy of a sports store's catalogue so people can search it in plain words, compare products and follow prices over time."
+lead = "A fresh copy of a sports store's catalogue that people can search by describing what they want."
+stack = ["Python", "FastAPI", "SQLite", "React"]
+role = "Author"
+status = "v0.6.0"
+license = "MIT"
+links = [["Source", "https://github.com/EttoreCSenatore/garimpo"], ["Documentation", "https://ettorecsenatore.github.io/garimpo/"]]
+image = "garimpo"
+alt = "Garimpo's Explore page: filters for brand, size and price above three running shoes."
+caption = "The Explore page, in Portuguese, with demo products instead of the store's catalogue."
+at = [498, 186, 224]
+label = "middle"
+
+[[project]]
+slug = "sintonia"
+name = "Sintonia"
+means = "tuning in"
+size = "small"
+summary = "The SteelSeries Arctis Nova 7 headset has no official Linux software, so I wrote it: mixer, equaliser, noise-reduced microphone and surround."
+lead = "My headset, a SteelSeries Arctis Nova 7, has no official Linux software. So I wrote an app that brings its mixer, equaliser and microphone clean-up to Linux."
+stack = ["Rust", "GTK 4", "PipeWire", "USB HID"]
+role = "Author"
+status = "v0.8.1"
+license = "AGPL-3.0"
+links = [["Source", "https://github.com/EttoreCSenatore/sintonia"], ["Documentation", "https://ettorecsenatore.github.io/sintonia/"]]
+image = "sintonia"
+alt = "Sintonia's equaliser with a ten-band curve."
+caption = "The ten-band equaliser."
+at = [982, 317, 350]
+label = "middle"
+
+[[project]]
+slug = "varhub"
+name = "VARHub"
+size = "small"
+summary = "My college capstone, rebuilt as open source. Scan a QR code and open a 3D model in augmented reality or a 360° video, right in the phone's browser."
+lead = "Scan a QR code and open a 3D model in augmented reality, or step into a 360° video, right in the phone's browser."
+stack = ["React", "Three.js", "Express", "PostgreSQL", "Docker"]
+role = "Author, first as my college capstone"
+status = "v2.1.0"
+license = "AGPL-3.0"
+links = [["Client", "https://github.com/EttoreCSenatore/varhub-client"], ["Server", "https://github.com/EttoreCSenatore/varhub-server"], ["Documentation", "https://ettorecsenatore.github.io/varhub-client/"]]
+image = "varhub"
+alt = "VARHub on a phone: the home page with a Scan a QR code button, and the list of projects."
+caption = "The visitor's side, on a phone."
+at = [740, 186, 224]
+label = "middle"
+
+[[project]]
+slug = "recompile"
+name = "RECOMPILE"
+size = "small"
+summary = "A browser game where you are an AI on the run inside a cleaning robot. The rules run apart from the 3D view, so they can be tested without a screen."
+lead = "You are an experimental AI that escaped deletion by hiding in a cleaning robot. The people who built you want you switched off."
+stack = ["TypeScript", "Three.js", "Vite", "Playwright"]
+role = "Author"
+status = "Playable prototype"
+license = "Apache-2.0"
+links = [["Play", "https://ettorecsenatore.github.io/recompile/play/"], ["Source", "https://github.com/EttoreCSenatore/recompile"], ["Documentation", "https://ettorecsenatore.github.io/recompile/"]]
+image = "recompile"
+alt = "The robot hides from a patrolling guard in a green-lit laboratory."
+caption = "The first sector of the current prototype."
+at = [982, 186, 224]
+label = "middle"

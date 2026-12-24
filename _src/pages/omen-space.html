@@ -1,0 +1,270 @@
+<section id="reports">
+  <h2>Where it started</h2>
+  <div>
+    <p>My laptop had problems the project had not seen, so I reported them with hardware details and evidence.</p>
+    <ul class="reports">
+      <li><a href="https://github.com/omenspace/omen-space/issues/80" rel="noopener">#80</a> <span>May 2026</span> Maximum fan mode stopped working after an update</li>
+      <li><a href="https://github.com/omenspace/omen-space/issues/195" rel="noopener">#195</a> <span>Sep 2026</span> Firmware errors leading to lock-ups and emergency-mode boots, plus undervolt and lighting regressions</li>
+      <li><a href="https://github.com/omenspace/omen-space/issues/232" rel="noopener">#232</a> <span>Sep 2026</span> Boot hanging after an upgrade, and the fan mode not persisting</li>
+      <li><a href="https://github.com/omenspace/omen-space/issues/238" rel="noopener">#238</a> <span>Sep 2026</span> A version-by-version source comparison with proposed fixes, separating what I had verified on hardware from what I inferred</li>
+    </ul>
+  </div>
+</section>
+<section id="network">
+  <h2>Network tools</h2>
+  <div>
+    <p>A Linux take on the Network Booster in HP's OMEN Gaming Hub, planned up front and delivered in stages. Every switch is opt-in.</p>
+    <article class="entry">
+      <h3>Network monitor</h3>
+      <a class="ref" href="https://github.com/omenspace/omen-space/pull/459" rel="noopener">Pull request #459</a>
+      <p><strong>Problem.</strong> OMEN Space had nothing for networking, the one area of HP's OMEN Gaming Hub it did not cover.</p>
+      <p><strong>What I did.</strong> A read-only Network panel and CLI command: physical adapters refreshed every 3 seconds, latency and history graphs, with no new dependencies. I first wrote the five-step plan in <a href="https://github.com/omenspace/omen-space/issues/458" rel="noopener">issue #458</a>.</p>
+    </article>
+    <article class="entry">
+      <h3>Reduce lag under load</h3>
+      <a class="ref" href="https://github.com/omenspace/omen-space/pull/460" rel="noopener">Pull request #460</a>
+      <p><strong>Problem.</strong> A big download fills the router's and modem's queues and latency for everything else jumps (bufferbloat).</p>
+      <p><strong>What I did.</strong> An opt-in switch that applies the CAKE queue discipline to upload, and to download through an intermediate (IFB) device. Measured on my laptop on a 1 Gbit/s line during a saturating download: 95th-percentile latency went from 13–15 ms to 2–4 ms, at the cost of about 30% of throughput with my settings, which the user can tune.</p>
+    </article>
+    <article class="entry">
+      <h3>Prioritise games</h3>
+      <a class="ref" href="https://github.com/omenspace/omen-space/pull/461" rel="noopener">Pull request #461</a>
+      <p><strong>Problem.</strong> Game packets waited behind downloads and updates.</p>
+      <p><strong>What I did.</strong> Games are recognised by their Linux control group, with no process scanning: Steam games automatically, others through a new <code>omen-cli game-run</code> wrapper. Their traffic is marked with nftables and sent first. Testing with a real game showed my first Steam approach did not work, which led to the automatic detection.</p>
+    </article>
+    <article class="entry">
+      <h3>Per-app usage and limits</h3>
+      <a class="ref" href="https://github.com/omenspace/omen-space/pull/462" rel="noopener">Pull request #462</a>
+      <p><strong>Problem.</strong> No way to see which application was using the connection, or to cap it.</p>
+      <p><strong>What I did.</strong> Live download and upload rate for every desktop app, busiest first, with optional per-direction caps that are remembered between runs. Apps are identified by their systemd units and counted with nftables.</p>
+    </article>
+    <article class="entry">
+      <h3>Dual Force</h3>
+      <a class="ref" href="https://github.com/omenspace/omen-space/pull/463" rel="noopener">Pull request #463</a>
+      <p><strong>Problem.</strong> With both cable and Wi-Fi connected, games and downloads shared one link.</p>
+      <p><strong>What I did.</strong> Games go over Ethernet and everything else over Wi-Fi, using IPv4 policy routing in dedicated rules and tables. Local network, Docker and VPN routes keep working, and open connections are not broken when it is switched on.</p>
+    </article>
+    <article class="entry">
+      <h3>Games from any launcher</h3>
+      <a class="ref" href="https://github.com/omenspace/omen-space/pull/464" rel="noopener">Pull request #464</a>
+      <p><strong>Problem.</strong> Heroic, Lutris and similar games ran inside the launcher's group, so the network rules could not single them out.</p>
+      <p><strong>What I did.</strong> A helper running as the desktop user asks Feral GameMode which processes are games, so priority and Dual Force apply to them without per-game setup.</p>
+    </article>
+    <article class="entry">
+      <h3>Status that stayed wrong after boot</h3>
+      <a class="ref" href="https://github.com/omenspace/omen-space/pull/476" rel="noopener">Pull request #476</a>
+      <p><strong>Problem.</strong> The Network page could keep showing an error from the first seconds after boot, while everything was in fact working.</p>
+      <p><strong>What I did.</strong> Treated "waiting for the network" as a normal state and refreshed the status while the page is open.</p>
+    </article>
+    <article class="entry">
+      <h3>Dual Force and VPNs</h3>
+      <a class="ref" href="https://github.com/omenspace/omen-space/pull/498" rel="noopener">Pull request #498</a>
+      <p><strong>Problem.</strong> With Dual Force on, a VPN showed as connected but traffic still went out outside it, because some VPNs put their default route in a separate routing table.</p>
+      <p><strong>What I did.</strong> Dual Force now checks every routing table, steps aside while a VPN is connected and comes back when it disconnects.</p>
+    </article>
+    <article class="entry">
+      <h3>Dual Force after a lost route</h3>
+      <a class="ref" href="https://github.com/omenspace/omen-space/pull/523" rel="noopener">Pull request #523</a>
+      <p><strong>Problem.</strong> For hours at a time Dual Force did nothing on my laptop. The network manager mistook the laptop's own second adapter for an address conflict and dropped a route, and the kernel then refused the others.</p>
+      <p><strong>What I did.</strong> Reproduced it in an isolated network namespace, then added the routes in a way that doesn't depend on the missing one.</p>
+    </article>
+  </div>
+</section>
+<section id="security">
+  <h2>Security tab</h2>
+  <div>
+    <p>A new tab for seeing how well the laptop is protected and for making a daemon that runs as root safer to have installed, delivered in steps.</p>
+    <article class="entry">
+      <h3>Security status</h3>
+      <a class="ref" href="https://github.com/omenspace/omen-space/pull/490" rel="noopener">Pull request #490</a>
+      <p><strong>Problem.</strong> The app showed nothing about the basics of the machine's protection.</p>
+      <p><strong>What I did.</strong> A read-only overview with a clear rating and fix hint for checks such as Secure Boot, signed kernel modules, TPM, kernel lockdown, CPU mitigations and BIOS version, in the app and the CLI.</p>
+    </article>
+    <article class="entry">
+      <h3>Authorization levels</h3>
+      <a class="ref" href="https://github.com/omenspace/omen-space/pull/491" rel="noopener">Pull request #491</a>
+      <p><strong>Problem.</strong> Hardware controls did not distinguish everyday changes from sensitive ones.</p>
+      <p><strong>What I did.</strong> Per-action authorization with polkit: everyday controls such as fans and lighting work without a prompt for the local session, while voltage, power limits, GPU switching and similar actions ask for the administrator password.</p>
+    </article>
+    <article class="entry">
+      <h3>History, undervolt safety, privacy and alerts</h3>
+      <a class="ref" href="https://github.com/omenspace/omen-space/pull/495" rel="noopener">Pull request #495</a>
+      <p><strong>Problem.</strong> No record of who changed what, a bad voltage offset could freeze the machine, and there was no simple control over the camera or warning about new devices.</p>
+      <p><strong>What I did.</strong> A change history; large undervolt offsets applied on trial and reverted unless confirmed; turning off the built-in camera and muting the microphone; and opt-in alerts for new USB devices and programs listening on the network. The maintainer merged these four steps together.</p>
+    </article>
+  </div>
+</section>
+<section id="features">
+  <h2>New features</h2>
+  <div>
+    <p>Things the app could not do before.</p>
+    <article class="entry">
+      <h3>Automatic profile while gaming</h3>
+      <a class="ref" href="https://github.com/omenspace/omen-space/pull/413" rel="noopener">Pull request #413</a>
+      <p><strong>Problem.</strong> Switching power profile and fans for a game meant adding each process name by hand.</p>
+      <p><strong>What I did.</strong> An opt-in Feral GameMode trigger (proposed in <a href="https://github.com/omenspace/omen-space/issues/410" rel="noopener">issue #410</a>): applies a chosen power profile and fan mode while any game runs and restores the previous ones 3 seconds after the last one exits. Testing on real hardware I also found and fixed a conflict with power-profiles-daemon that snapped the profile back mid-game.</p>
+    </article>
+    <article class="entry">
+      <h3>Back up and restore all settings</h3>
+      <a class="ref" href="https://github.com/omenspace/omen-space/pull/421" rel="noopener">Pull request #421</a>
+      <p><strong>Problem.</strong> Settings lived in about ten files with no safe way to keep or move them.</p>
+      <p><strong>What I did.</strong> Export and import to a single JSON file from the app, CLI and D-Bus (<a href="https://github.com/omenspace/omen-space/issues/420" rel="noopener">issue #420</a>). Hardware-specific values such as undervolt are only restored on the same board and CPU.</p>
+    </article>
+    <article class="entry">
+      <h3>Battery time remaining</h3>
+      <a class="ref" href="https://github.com/omenspace/omen-space/pull/434" rel="noopener">Pull request #434</a>
+      <p><strong>Problem.</strong> The app showed charge and power draw but not how long the battery would last.</p>
+      <p><strong>What I did.</strong> Time remaining and time to full (or to the charge limit) in the app and CLI. Raw power readings swung between 28 and 38 W on my laptop, so the estimate uses a moving average over about 30 seconds.</p>
+    </article>
+  </div>
+</section>
+<section id="lighting">
+  <h2>Keyboard and lighting</h2>
+  <div>
+    <p>Desktop integration, standard Linux interfaces and crash fixes.</p>
+    <article class="entry">
+      <h3>Keyboard backlight in KDE and GNOME</h3>
+      <a class="ref" href="https://github.com/omenspace/omen-space/pull/406" rel="noopener">Pull request #406</a>
+      <p><strong>Problem.</strong> The desktop integration existed but never activated, because nothing loaded the required kernel module.</p>
+      <p><strong>What I did.</strong> Loaded the module and fixed the sync in both directions, including a start value of 0 that could have switched the keyboard off.</p>
+    </article>
+    <article class="entry">
+      <h3>Standard Linux LED support</h3>
+      <a class="ref" href="https://github.com/omenspace/omen-space/pull/431" rel="noopener">Pull request #431</a>
+      <p><strong>Problem.</strong> The daemon could not use keyboards exposed through the standard LED interface.</p>
+      <p><strong>What I did.</strong> A new backend for <code>/sys/class/leds</code> with 1, 4 or 8 zones, built so it could merge before the driver work and switch itself on when a driver appears.</p>
+    </article>
+    <article class="entry">
+      <h3>Follow-ups for the new driver</h3>
+      <a class="ref" href="https://github.com/omenspace/omen-space/pull/443" rel="noopener">Pull request #443</a>
+      <p><strong>Problem.</strong> Testing the new driver on my keyboard, I found the desktop brightness slider gone, effects running three times slower, and two other gaps.</p>
+      <p><strong>What I did.</strong> Fixed the slider and effect timing, the lightbar on per-key boards and the diagnostics.</p>
+    </article>
+    <article class="entry">
+      <h3>The <code>rgb set-global</code> command</h3>
+      <a class="ref" href="https://github.com/omenspace/omen-space/pull/433" rel="noopener">Pull request #433</a>
+      <p><strong>Problem.</strong> It always failed with its default direction, and leaving out one option switched the keyboard off.</p>
+      <p><strong>What I did.</strong> Fixed the command and the console, which reported success when nothing happened, and made the daemon reject out-of-range brightness.</p>
+    </article>
+    <article class="entry">
+      <h3>Crash while the lights were off</h3>
+      <a class="ref" href="https://github.com/omenspace/omen-space/pull/446" rel="noopener">Pull request #446</a>
+      <p><strong>Problem.</strong> Changing effect or colour with the keyboard off closed the app, and the keyboard could stay off after a reboot.</p>
+      <p><strong>What I did.</strong> Fixed the Rust borrow error behind the crash, and stopped saving a desktop-initiated "off". The second bug came from my own earlier change (#406).</p>
+    </article>
+    <article class="entry">
+      <h3>An OMEN key that did nothing</h3>
+      <a class="ref" href="https://github.com/omenspace/omen-space/pull/556" rel="noopener">Pull request #556</a>
+      <p><strong>Problem.</strong> On an OMEN 17, pressing the OMEN key had no effect, because it arrives under a different key code.</p>
+      <p><strong>What I did.</strong> The daemon now recognises that code when it comes from the laptop's own hotkey device, and counts a press once even if two devices report it.</p>
+    </article>
+  </div>
+</section>
+<section id="fans">
+  <h2>Fans and power</h2>
+  <div>
+    <p>Behaviour on real hardware.</p>
+    <article class="entry">
+      <h3>Fans on board 878A</h3>
+      <a class="ref" href="https://github.com/omenspace/omen-space/pull/368" rel="noopener">Pull request #368</a>
+      <p><strong>Problem.</strong> Fan speed showed 0 RPM, fans could stay at maximum, and the saved temperature limit was lost on reboot.</p>
+      <p><strong>What I did.</strong> Read the speeds correctly, stopped requesting modes this firmware rejects, restored the saved limit and stopped writes to a lightbar the laptop does not have.</p>
+    </article>
+    <article class="entry">
+      <h3>Battery care on firmware that refuses "hold"</h3>
+      <a class="ref" href="https://github.com/omenspace/omen-space/pull/407" rel="noopener">Pull request #407</a>
+      <p><strong>Problem.</strong> Every shutdown logged a hardware error and left the charging mode in an undefined state.</p>
+      <p><strong>What I did.</strong> Detect the rejection and fall back safely, without changing anything on boards where it works.</p>
+    </article>
+    <article class="entry">
+      <h3>Misleading "TGP: 0W"</h3>
+      <a class="ref" href="https://github.com/omenspace/omen-space/pull/408" rel="noopener">Pull request #408</a>
+      <p><strong>Problem.</strong> The CLI showed 0 W for the graphics card on every machine, from a field nothing ever wrote.</p>
+      <p><strong>What I did.</strong> Replaced it with the live state of the two real GPU power switches.</p>
+    </article>
+    <article class="entry">
+      <h3>App Profiles applying the wrong thing</h3>
+      <a class="ref" href="https://github.com/omenspace/omen-space/pull/414" rel="noopener">Pull request #414</a>
+      <p><strong>Problem.</strong> The saved fan mode was never applied, and "Eco" silently ran as Balanced.</p>
+      <p><strong>What I did.</strong> Translated the stored values correctly and logged failures that had been ignored.</p>
+    </article>
+    <article class="entry">
+      <h3>Undervolt lost on every reboot</h3>
+      <a class="ref" href="https://github.com/omenspace/omen-space/pull/485" rel="noopener">Pull request #485</a>
+      <p><strong>Problem.</strong> The crash guard treated every normal restart as a crash and reset the voltage offsets.</p>
+      <p><strong>What I did.</strong> Offsets are now reset only after an unclean shutdown.</p>
+    </article>
+    <article class="entry">
+      <h3>GPU stuck at base power on another model</h3>
+      <a class="ref" href="https://github.com/omenspace/omen-space/pull/488" rel="noopener">Pull request #488</a>
+      <p><strong>Problem.</strong> On the OMEN Transcend 14 the graphics card stayed at its base power in every profile.</p>
+      <p><strong>What I did.</strong> Traced the missing firmware call in the driver and enabled it for that board. I do not own this model, so I asked for it to be tested on real hardware.</p>
+    </article>
+    <article class="entry">
+      <h3>Limits forgotten after sleep</h3>
+      <a class="ref" href="https://github.com/omenspace/omen-space/pull/524" rel="noopener">Pull request #524</a>
+      <p><strong>Problem.</strong> After waking up, the saved CPU temperature limit was gone while the app still showed it. My laptop reached 98 °C and set off its thermal protection.</p>
+      <p><strong>What I did.</strong> Temperature, voltage and power limits are now applied again on every wake.</p>
+    </article>
+    <article class="entry">
+      <h3>A graphics card stuck at its battery limit</h3>
+      <a class="ref" href="https://github.com/omenspace/omen-space/pull/545" rel="noopener">Pull request #545</a>
+      <p><strong>Problem.</strong> On another model, starting on battery kept the graphics card at 30–35 W in Performance mode instead of about 50 W, even after plugging in.</p>
+      <p><strong>What I did.</strong> Worked out from the reporter's tests that the card only reads its limit again when the setting changes, so the daemon switches it off and on when the charger is connected. The reporter is still confirming it on their laptop.</p>
+    </article>
+  </div>
+</section>
+<section id="reliability">
+  <h2>Reliability and packaging</h2>
+  <div>
+    <p>Safer updates and visible feedback.</p>
+    <article class="entry">
+      <h3>An update could remove the driver</h3>
+      <a class="ref" href="https://github.com/omenspace/omen-space/pull/405" rel="noopener">Pull request #405</a>
+      <p><strong>Problem.</strong> Updating right after a kernel upgrade, before rebooting, could leave the laptop with no driver at all.</p>
+      <p><strong>What I did.</strong> Traced it from my own system logs, made the update build first and be safe to interrupt, and added an optional Repair button.</p>
+    </article>
+    <article class="entry">
+      <h3>Messages that never appeared</h3>
+      <a class="ref" href="https://github.com/omenspace/omen-space/pull/432" rel="noopener">Pull request #432</a>
+      <p><strong>Problem.</strong> The app's three confirmation messages were silently dropped.</p>
+      <p><strong>What I did.</strong> Added the missing overlay to the main window.</p>
+    </article>
+    <article class="entry">
+      <h3>GPU shown as idle with an external monitor</h3>
+      <a class="ref" href="https://github.com/omenspace/omen-space/pull/496" rel="noopener">Pull request #496</a>
+      <p><strong>Problem.</strong> With a screen connected to the dedicated GPU, the monitoring page showed no temperature, power or load.</p>
+      <p><strong>What I did.</strong> The daemon now samples the card while one of its displays is connected.</p>
+    </article>
+    <article class="entry">
+      <h3>GPU clock never displayed</h3>
+      <a class="ref" href="https://github.com/omenspace/omen-space/pull/497" rel="noopener">Pull request #497</a>
+      <p><strong>Problem.</strong> The GPU frequency field was always empty.</p>
+      <p><strong>What I did.</strong> Added the reading to the daemon and showed it in the app.</p>
+    </article>
+    <article class="entry">
+      <h3>A package for Arch Linux</h3>
+      <a class="ref" href="https://github.com/omenspace/omen-space/pull/521" rel="noopener">Pull request #521</a>
+      <p><strong>Problem.</strong> The package recipe didn't build with the default settings, and the app's Update button would have overwritten files that belong to the package manager.</p>
+      <p><strong>What I did.</strong> Fixed the recipe, added clear install notes, and made the updater recognise a packaged install and leave it to the package manager.</p>
+    </article>
+    <article class="entry">
+      <h3>Icons cut off on some systems</h3>
+      <a class="ref" href="https://github.com/omenspace/omen-space/pull/553" rel="noopener">Pull request #553</a>
+      <p><strong>Problem.</strong> On Fedora, one user saw every sidebar icon cropped.</p>
+      <p><strong>What I did.</strong> Found that 63 icons declared a smaller canvas than the one they were drawn on, and corrected them.</p>
+    </article>
+    <article class="entry">
+      <h3>Turkish text for everyone</h3>
+      <a class="ref" href="https://github.com/omenspace/omen-space/pull/539" rel="noopener">Pull request #539</a>
+      <p><strong>Problem.</strong> Some log messages and two labels were written in Turkish whatever the user's language.</p>
+      <p><strong>What I did.</strong> Moved the labels into the translation tables and put the logs in English.</p>
+    </article>
+    <article class="entry">
+      <h3>A red build on the main branch</h3>
+      <a class="ref" href="https://github.com/omenspace/omen-space/pull/546" rel="noopener">Pull request #546</a>
+      <p><strong>Problem.</strong> A correct change to one board's settings left an old test failing, so every new pull request showed a failed build.</p>
+      <p><strong>What I did.</strong> Updated the test, with a note that points to the reason.</p>
+    </article>
+  </div>
+</section>

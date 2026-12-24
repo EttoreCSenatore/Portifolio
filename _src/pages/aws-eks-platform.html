@@ -1,0 +1,34 @@
+<section>
+  <h2>Why I built it</h2>
+  <div>
+    <p>Most Kubernetes examples stop once the cluster is running. This one is about everything around it: who reviews a change, who is allowed to apply it, and how the cluster stays the way Git says it should be.</p>
+  </div>
+</section>
+<section>
+  <h2>How a change gets in</h2>
+  <div>
+    <ol>
+      <li>A pull request runs formatting, validation, TFLint, Checkov and Gitleaks. Checkov's findings also go to GitHub's Security tab.</li>
+      <li>Terraform plans the change with a read-only AWS role and posts the plan as a comment.</li>
+      <li>After the merge, the apply job runs in a separate production environment, where a reviewer can be required. Only that environment may use the role that writes.</li>
+      <li>Inside the cluster, ArgoCD takes the workloads from Git and undoes anything changed by hand.</li>
+    </ol>
+  </div>
+</section>
+<section>
+  <h2>What protects it</h2>
+  <div>
+    <ul>
+      <li>No AWS key is stored. GitHub signs in with short-lived OIDC credentials, using one role to plan and another to apply.</li>
+      <li>Nodes run in private subnets across three availability zones, and Kubernetes secrets are encrypted with KMS.</li>
+      <li>Pods can't reach the node's credentials, run under the restricted Pod Security Standard, and only talk to what a network policy allows.</li>
+      <li>Every scanner finding I accepted is listed in the repository with the reason.</li>
+    </ul>
+  </div>
+</section>
+<section>
+  <h2>What it costs</h2>
+  <div>
+    <p>It's meant to be built, tried and removed. Spot nodes, a single NAT gateway in the dev environment, short log retention and a one-click destroy workflow keep the bill down.</p>
+  </div>
+</section>

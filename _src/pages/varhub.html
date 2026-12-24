@@ -1,0 +1,27 @@
+<section>
+  <h2>Where it comes from</h2>
+  <div>
+    <p>It began as my capstone at Conestoga College, made for VARLab, the college's virtual reality lab. I later rebuilt it as an open-source project that any school or company can rename and restyle.</p>
+  </div>
+</section>
+<section>
+  <h2>What it does</h2>
+  <div>
+    <ul>
+      <li>Visitors scan a printed code, explore a 3D model or a 360° video, and leave feedback without an account.</li>
+      <li>Staff get a dashboard with metrics and feedback, and QR codes ready to print.</li>
+    </ul>
+  </div>
+</section>
+<section>
+  <h2>How it's built</h2>
+  <div>
+    <p>A React app that starts with about 300 KB of JavaScript and keeps working offline, and an Express API on PostgreSQL. It ships as Docker images with a production setup, and CI proves that a backup restores into an identical database.</p>
+  </div>
+</section>
+<section>
+  <h2>Security</h2>
+  <div>
+    <p>Permissions are checked against the database, queries are parameterised, and anonymous feedback is rate-limited.</p>
+  </div>
+</section>

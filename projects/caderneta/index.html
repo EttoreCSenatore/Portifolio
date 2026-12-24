@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<!-- Built by _src/build.py. Edit the files in _src/, not this one. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Caderneta · Ettore Senatore</title>
+  <meta name="description" content="Grades, attendance, messages and exams for a school, in the browser or offline. Each school&#x27;s data is kept apart and health records are encrypted.">
+  <link rel="canonical" href="https://ettorecsenatore.github.io/Portifolio/projects/caderneta/">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f1419" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ettore Senatore">
+  <meta property="og:title" content="Caderneta · Ettore Senatore">
+  <meta property="og:description" content="Grades, attendance, messages and exams for a school, in the browser or offline. Each school&#x27;s data is kept apart and health records are encrypted.">
+  <meta property="og:url" content="https://ettorecsenatore.github.io/Portifolio/projects/caderneta/">
+  <meta property="og:image" content="https://ettorecsenatore.github.io/Portifolio/assets/social/home.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Ettore Senatore, cloud and DevOps engineer: a map of his projects on four coloured lines.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../../assets/fonts/instrument-sans-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/instrument-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../css/style.css">
+  <script src="../../js/theme.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site">
+    <div class="wrap">
+      <a class="brand" href="../../">
+        <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path class="t1" d="M2 8H9L16 16"/><path class="t2" d="M2 24H9L16 16"/><path class="t3" d="M30 8H23L16 16"/><path class="t4" d="M30 24H23L16 16"/><circle cx="16" cy="16" r="5.5"/></svg>
+        <span>Ettore Senatore</span>
+      </a>
+      <nav aria-label="Main">
+        <ul id="menu">
+          <li><a href="../../#projects" aria-current="true">Projects</a></li>
+          <li><a href="../../#experience">Experience</a></li>
+          <li><a href="../../#skills">Skills</a></li>
+          <li><a href="../../#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <button id="theme" class="theme" type="button" aria-label="Switch between light and dark">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="project">
+      <header class="wrap project-head">
+        <div>
+          <p class="crumb"><a href="../../#projects">All projects</a></p>
+          <h1>Caderneta</h1><p class="means">Portuguese for “school record book”</p>
+          <p class="lead">Grades, attendance, messages, calendar and exams for a school, in the browser or as an app that keeps working offline.</p>
+          <p class="actions">
+            <a class="btn primary" href="https://github.com/EttoreCSenatore/caderneta" rel="noopener">Source</a>
+            <a class="btn" href="https://ettorecsenatore.github.io/caderneta/" rel="noopener">Documentation</a>
+          </p>
+        </div>
+        <dl class="facts">
+          <div><dt>Role</dt><dd>Author</dd></div>
+          <div><dt>Status</dt><dd>v0.10.1, before its first pilot</dd></div>
+          <div><dt>Built with</dt><dd>Python, FastAPI, PostgreSQL, React, TypeScript</dd></div>
+          <div><dt>Licence</dt><dd>AGPL-3.0</dd></div>
+        </dl>
+      </header>
+      <figure class="wrap picture">
+        <img src="../../assets/projects/caderneta-large.webp" width="1280" height="800" alt="A teacher&#x27;s gradebook in Caderneta: students, three assessments, the average and attendance." fetchpriority="high"><figcaption>The teacher&#x27;s gradebook, in Portuguese, with made-up students.</figcaption>
+      </figure>
+      <div class="wrap story">
+<section>
+  <h2>What it does</h2>
+  <div>
+    <ul>
+      <li>Teachers enter grades and attendance, even offline, and averages follow the school's own rule.</li>
+      <li>Families and students see grades, absences, the calendar and messages, and the school can see who has read a message.</li>
+      <li>Exams are stored encrypted and go to a print queue.</li>
+      <li>A student's history follows them from one year to the next.</li>
+    </ul>
+  </div>
+</section>
+<section>
+  <h2>Built for children's data</h2>
+  <div>
+    <p>School records hold minors' and health data, so protection came first. PostgreSQL keeps each school's rows apart, health records are encrypted, sign-in supports two-factor authentication, and families can use their rights under the LGPD, Brazil's data protection law.</p>
+  </div>
+</section>
+<section>
+  <h2>Ready to operate</h2>
+  <div>
+    <p>It warns about late backups, overdue restore tests, and disks or memory that are almost full. Database migrations are tested in both directions, and CI refuses changes that take the API's test coverage below 93%.</p>
+  </div>
+</section>
+<section>
+  <h2>What's next</h2>
+  <div>
+    <p>The features are done. Before a school uses it with real students it still needs a legal review and a penetration test, and the README says so at the top.</p>
+  </div>
+</section>
+      </div>
+      <nav class="wrap lines-nav" aria-label="Projects on the same lines">
+        <h2><span class="ln l3" aria-hidden="true">3</span> Web apps &amp; games</h2>
+        <ol class="strip s3"><li><a href="../../projects/slicepizza/">SlicePizza</a></li><li class="here"><span aria-current="page">Caderneta</span></li><li><a href="../../projects/sentinela-fogo/">Sentinela do Fogo</a></li><li><a href="../../projects/recompile/">RECOMPILE</a></li><li><a href="../../projects/varhub/">VARHub</a></li><li><a href="../../projects/garimpo/">Garimpo</a></li><li><a href="../../projects/confere/">Confere</a></li></ol>
+      </nav>
+    </article>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p>© <span id="year">2026</span> Ettore Ciambra Senatore, São Paulo, Brazil</p>
+      <p><a href="https://github.com/EttoreCSenatore/Portifolio" rel="noopener">Source of this site</a></p>
+    </div>
+  </footer>
+  <script src="../../js/main.js" defer></script>
+</body>
+</html>
