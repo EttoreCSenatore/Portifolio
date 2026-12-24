@@ -81,7 +81,7 @@ def links(project, css=None):
     out = []
     for i, (label, url) in enumerate(project["links"]):
         cls = f' class="{css}{" primary" if i == 0 else ""}"' if css else ""
-        name = "" if css else f'<span class="vh"> of {escape(project["name"])}</span>'
+        name = "" if css else f'<span class="vh">, {escape(project["name"])}</span>'
         out.append(f'<a{cls} href="{escape(url)}" rel="noopener">{escape(label)}{name}</a>')
     return out
 
