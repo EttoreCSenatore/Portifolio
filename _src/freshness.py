@@ -17,7 +17,7 @@ import time
 import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
-from urllib.parse import quote, urlsplit
+from urllib.parse import urlsplit
 
 from build import SITE, SRC, Audit, build, data, facts, fill, projects
 
@@ -97,26 +97,32 @@ def github(path, accept="application/vnd.github+json"):
 def every(path):
     """All the items of a list that GitHub gives in pages."""
     items = []
-    for number in range(1, 11):
+    for number in range(1, 51):
         page = github(f"{path}&per_page=100&page={number}")
-        if page is None or (isinstance(page, dict) and page["incomplete_results"]):
-            raise Unchecked("GitHub returned an incomplete list")
-        page = page["items"] if isinstance(page, dict) else page
+        if page is None:
+            raise Unchecked("GitHub has no such list")
         items += page
         if len(page) < 100:
             return items
-    raise Unchecked("the list is longer than 1,000 items")
+    raise Unchecked("the list is longer than 5,000 items")
+
+
+def trust(found, on_site):
+    """GitHub can leave things out without an error, so a list with nothing the site already has is no answer."""
+    if not found & on_site:
+        raise Unchecked("GitHub's list has nothing that the site already has")
 
 
 # ── Comparing: each function returns what is out of date, or raises Unchecked ────
 
-def merged_pull_requests():
-    query = quote(f"repo:{OMEN} author:{OWNER} is:pr is:merged")
-    return {item["number"] for item in every(f"search/issues?q={query}")}
-
-
-def omen_space(merged):
+def omen_space():
     entries = {int(n) for n in re.findall(rf"{OMEN}/pull/(\d+)", (SRC / "pages" / "omen-space.html").read_text())}
+    # Not the search or the list of issues: both leave pull requests out, without an error, if the token has no
+    # permission for them. This list shows them to any token.
+    closed = every(f"repos/{OMEN}/pulls?state=closed")
+    merged = {pull["number"] for pull in closed if pull["merged_at"] and (pull["user"] or {}).get("login") == OWNER}
+    trust(merged, entries)
+    print(f"GitHub lists {len(merged)} merged pull requests in {OMEN}.")
     out = []
     if facts["omen_prs"] != len(merged):
         out.append(f"**OMEN Space:** the site says {facts['omen_prs']} merged pull requests, GitHub counts {len(merged)}.")
@@ -168,21 +174,24 @@ def version(name, repository, on_site):
 
 
 def repositories():
-    listed = {repository.lower() for project in projects for repository in on_github(project)}
+    on_site = {repository.lower() for project in projects for repository in on_github(project)}
+    public = {r["full_name"].lower(): r for r in every(f"users/{OWNER}/repos?type=owner") if not r["private"]}
+    trust(set(public), on_site)
+    print(f"GitHub lists {len(public)} public repositories of {OWNER}.")
     return [f"**New repository:** `{r['name']}` is public but not on the site. Add it, or put its name in `off_site` in `_src/projects.toml`."
-            for r in every(f"users/{OWNER}/repos?type=owner")
-            if not r["fork"] and not r["private"] and r["name"] not in data["off_site"] and r["full_name"].lower() not in listed]
+            for full_name, r in public.items() if not r["fork"] and r["name"] not in data["off_site"] and full_name not in on_site]
 
 
 def external_links():
-    """Every address outside the site, with the first page that uses it."""
+    """Every address outside the site, with the first page that uses it. omen_space() covers the pull requests."""
     used = {}
     for path, html in build().items():
         audit = Audit()
         audit.feed(html)
         for ref, _ in audit.refs:
             url = ref.partition("#")[0]
-            if url.startswith("https://") and not url.startswith(SITE) and urlsplit(url).hostname not in NO_ROBOTS:
+            if url.startswith("https://") and not url.startswith((SITE, f"https://github.com/{OMEN}/pull/")) \
+                    and urlsplit(url).hostname not in NO_ROBOTS:
                 used.setdefault(url, path)
     return used
 
@@ -205,16 +214,10 @@ def link(url, page):
 
 def compare():
     """Returns what is out of date, what could not be checked, what has nothing to compare with, and the total."""
-    stale, unchecked, alone, merged = [], [], [], set()
-    try:
-        merged = merged_pull_requests()
-        stale += omen_space(merged)
-    except Unchecked as reason:
-        unchecked.append(f"OMEN Space pull requests: {reason}")
-    known = {f"https://github.com/{OMEN}/pull/{number}" for number in merged}  # GitHub just listed these
-    jobs = [("New repositories", repositories, ())]
+    stale, unchecked, alone = [], [], []
+    jobs = [("OMEN Space pull requests", omen_space, ()), ("New repositories", repositories, ())]
     jobs += [(f"{name}, version of `{repository}`", version, (name, repository, on_site)) for name, repository, on_site in versions()]
-    jobs += [(f"`{url}`", link, (url, page)) for url, page in external_links().items() if url not in known]
+    jobs += [(f"`{url}`", link, (url, page)) for url, page in external_links().items()]
 
     def attempt(job):
         what, check, arguments = job
@@ -228,7 +231,7 @@ def compare():
     with ThreadPoolExecutor(6) as pool:
         for where, items in pool.map(attempt, jobs):
             where += items
-    return stale, unchecked, alone, len(jobs) + 1
+    return stale, unchecked, alone, len(jobs)
 
 
 # ── Reporting ────────────────────────────────────────────────────────────────
