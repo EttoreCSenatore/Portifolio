@@ -14,6 +14,7 @@ _src/home.html                    Home page: introduction, experience, skills, c
 _src/shell.html, project.html     What the pages share: head, header, footer, layout
 _src/art/                         The two architecture diagrams and the source of the share image
 _src/build.py                     Builds and checks the pages. Python 3.11 or newer, nothing to install.
+_src/freshness.py                 Lists the facts that are out of date. A weekly job runs it.
 css/style.css                     Colours, type, layout and both themes
 js/theme.js, js/main.js           Saved theme, project filter, menu highlight
 assets/                           Photo, screenshots, fonts, icon, share image
@@ -45,6 +46,20 @@ Numbers that change, such as merged pull requests, are in the `[facts]` block at
 ## Publish
 
 Merging to `main` publishes the site through GitHub Pages. On every pull request, a check rebuilds the pages and fails if they are out of date or if a link, image, heading or section is broken.
+
+## Weekly check
+
+Every Monday, a job on GitHub compares the site with the projects themselves: merged OMEN Space pull requests, version numbers, new public repositories and links that stopped working. If something is out of date, it opens one issue with the list. Once everything is up to date, it closes that issue. It never edits the site.
+
+This prints the same list and changes nothing:
+
+```bash
+python3 _src/freshness.py
+```
+
+- To run the job by hand, open Actions, choose freshness, then Run workflow.
+- GitHub pauses weekly jobs after 60 days without activity in the repository. The same page has the button to turn it on again.
+- A public repository that should stay off the site goes in `off_site`, at the top of `projects.toml`.
 
 ## Security and privacy
 
