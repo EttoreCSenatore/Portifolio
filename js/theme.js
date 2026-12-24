@@ -9,6 +9,6 @@
   };
   try {
     var saved = localStorage.getItem('theme');
-    if (saved in colours) window.setTheme(saved);
+    if (saved === 'light' || saved === 'dark') window.setTheme(saved);
   } catch (e) { /* storage is blocked: follow the system */ }
 })();

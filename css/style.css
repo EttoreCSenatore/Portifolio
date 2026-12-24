@@ -255,6 +255,7 @@ button.pick[aria-pressed="true"] { border-color: var(--ink); background: var(--i
 
   /* The name scrolls away, the menu stays. */
   .site { top: -56px; }
+  .site:has(:focus-visible) { top: 0; }
   .site .wrap { flex-wrap: wrap; justify-content: space-between; gap: 0; min-height: 0; }
   .brand, .theme { height: 56px; }
   .site nav { order: 1; flex-basis: 100%; margin: 0; }

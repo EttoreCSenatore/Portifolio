@@ -36,7 +36,7 @@
       if (!entries[0].isIntersecting) return;
       map.classList.replace('wait', 'draw');
       seen.disconnect();
-    }, { threshold: 0.35 }).observe(map);
+    }, { threshold: 0.2 }).observe(map);
   }
 
   // Lines as filters. Without this script the legend stays a plain key to the map and every project is listed.
@@ -46,7 +46,7 @@
   var list = document.getElementById('cards');
   var drawn = document.querySelectorAll('#map [data-line], #map [data-lines]');
   var shown = document.getElementById('shown');
-  var buttons = {};
+  var buttons = Object.create(null); // no inherited names, so ?line=constructor is not a line
 
   function on(el, line) { return (el.dataset.lines || el.dataset.line).split(' ').indexOf(line) >= 0; }
 
@@ -71,6 +71,7 @@
     var button = document.createElement('button');
     button.type = 'button';
     button.className = 'pick';
+    button.setAttribute('aria-pressed', 'false');
     button.append.apply(button, item.firstElementChild.childNodes);
     button.addEventListener('click', function () { show(button.getAttribute('aria-pressed') === 'true' ? null : line); });
     item.replaceChildren(button);
@@ -82,7 +83,8 @@
   all.textContent = 'Show all ' + cards.length;
   all.addEventListener('click', function () { show(null); buttons[Object.keys(buttons)[0]].focus(); });
   legend.appendChild(document.createElement('li')).appendChild(all);
+  all.parentNode.hidden = true;
 
   var asked = new URLSearchParams(location.search).get('line');
-  show(asked in buttons ? asked : null);
+  if (asked in buttons) show(asked);
 })();
